@@ -9,8 +9,9 @@
   --outline-yellow: #c49000;
   --outline-green: #53895c;
   --fond: #f9f1da;
-  --shape-size: clamp(52px, 13vw, 72px);
-  --shape-gap: clamp(8px, 2.4vw, 13px);
+  --shape-size: clamp(38px, 13vw, 72px);
+  --value-shape-size: clamp(52px, 16vw, 88px);
+  --shape-gap: clamp(14px, 4vw, 30px);
   display: flex;
   min-height: 100vh;
   flex-direction: column;
@@ -122,8 +123,9 @@
 
 .shapeGrid {
   display: flex;
+  width: min(100%, 1060px);
   flex-direction: column;
-  gap: clamp(9px, 2.4vw, 13px);
+  gap: clamp(28px, 7vw, 44px);
   margin: 28px auto 0;
 }
 
@@ -153,57 +155,142 @@
   transform: translateX(-50%);
 }
 
-.valueShape {
-  position: relative;
+.missionVision {
   display: grid;
-  width: var(--shape-size);
-  height: var(--shape-size);
-  flex: none;
-  place-items: center;
-  --value-fill: #dceafa;
-  --value-outline: #6e9bcb;
+  justify-items: center;
+  gap: clamp(24px, 4vw, 44px);
+  margin: clamp(56px, 7vw, 100px) auto 0;
+  padding: 0 16px clamp(48px, 6vw, 80px);
+  text-align: center;
 }
 
-.valueShape[data-shape="arch"] {
-  --value-fill: #f7e8c3;
-  --value-outline: #c5a65a;
+.missionVision h2 {
+  margin: 0;
+  color: var(--deep-blue);
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
 }
 
-.valueShape[data-shape="hourglass"] {
-  --value-fill: #f5d6e4;
-  --value-outline: #cc829f;
+.missionVisionCircles {
+  display: grid;
+  width: min(100%, 1120px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-content: center;
+  justify-items: center;
+  gap: clamp(16px, 5vw, 80px);
 }
 
-.valueShape[data-shape="capsuleCross"] {
-  --value-fill: #dcead7;
-  --value-outline: #7fa386;
-}
-
-.valueShape svg {
+.missionVisionCircle {
   display: block;
-  overflow: visible;
+  width: min(100%, 460px);
+  aspect-ratio: 1;
+  padding: 0;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  perspective: 1200px;
+}
+
+.missionVisionCircle:focus-visible {
+  outline: 4px solid var(--deep-blue);
+  outline-offset: 6px;
+}
+
+.missionVisionCard {
+  position: relative;
+  display: block;
   width: 100%;
   height: 100%;
-  fill: var(--value-fill);
-  stroke: var(--value-outline);
-  stroke-width: 1.3;
-  stroke-linejoin: round;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.valueShapeLabel {
+.missionVisionCardFlipped {
+  transform: rotateY(180deg);
+}
+
+.missionVisionFace {
   position: absolute;
-  width: 86%;
-  color: #344653;
-  font-size: clamp(9px, 1.15vw, 15px);
-  font-weight: 700;
-  line-height: 1.15;
-  text-align: center;
-  text-transform: uppercase;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
-.valueShape[data-shape="hourglass"] .valueShapeLabel {
-  top: 28%;
-  transform: translateY(-50%);
+.missionVisionFront {
+  background: #fdfaf2;
+}
+
+.missionVisionOutline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--mission-outline);
+  stroke-width: 8;
+  stroke-dasharray: 283;
+  stroke-dashoffset: 283;
+  transition: stroke-dashoffset 1200ms ease-out;
+}
+
+.missionVisionCircleVisible .missionVisionOutline {
+  stroke-dashoffset: 0;
+}
+
+.missionVisionLabel {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(1.5rem, 3.5vw, 2.6rem);
+  font-weight: 700;
+}
+
+.missionVisionBack {
+  padding: clamp(30px, 6vw, 72px);
+  box-sizing: border-box;
+  font-size: clamp(1rem, 2vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.45;
+  text-wrap: pretty;
+  transform: rotateY(180deg);
+}
+
+.missionCircle {
+  color: #ffbf2f;
+}
+
+.missionCircle .missionVisionFront {
+  --mission-outline: #ffbf2f;
+  color: #513c00;
+}
+
+.missionCircle .missionVisionBack {
+  background: #fff0bf;
+  color: #513c00;
+}
+
+.visionCircle {
+  color: var(--outline-pink);
+}
+
+.visionCircle .missionVisionFront {
+  --mission-outline: var(--outline-pink);
+  color: #522139;
+}
+
+.visionCircle .missionVisionBack {
+  background: #f7d8e4;
+  color: #522139;
 }
 
 .shape svg {
@@ -211,36 +298,219 @@
   overflow: visible;
   width: 100%;
   height: 100%;
-  fill: #d8d8d8;
+  fill: #dceafa;
   stroke: var(--outline-blue);
-  stroke-width: 1.1;
+  stroke-width: 1.8;
   stroke-linejoin: round;
 }
 
 .shape[data-shape="circle"] svg {
+  fill: #fbe0e9;
   stroke: var(--outline-pink);
 }
 
 .shape[data-shape="arch"] svg {
+  fill: #fff0bf;
   stroke: var(--outline-yellow);
 }
 
 .shape[data-shape="hourglass"] svg {
+  fill: #fbe0e9;
   stroke: var(--outline-pink);
 }
 
 .shape[data-shape="capsuleCross"] svg {
+  fill: #e2eedf;
   stroke: var(--outline-green);
 }
 
 .shape[data-shape="square"] svg {
+  fill: #e2eedf;
   stroke: var(--outline-green);
+}
+
+.impact {
+  display: grid;
+  width: min(100%, 1280px);
+  box-sizing: border-box;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(20px, 2vw, 32px);
+  margin: 0 auto;
+  padding: clamp(56px, 8vw, 104px) clamp(24px, 3vw, 48px) clamp(64px, 9vw, 120px);
+  background: #fdfaf2;
+}
+
+.impactTitle {
+  grid-column: 1 / -1;
+  margin: 0 auto;
+  color: var(--deep-blue);
+  font-family: var(--font-family);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.impactItem {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  gap: 22px;
+}
+
+.impactCopy {
+  display: grid;
+  gap: 12px;
+  padding: 0 8px;
+}
+
+.impactCopy h3 {
+  margin: 0;
+  color: rgb(41, 41, 41);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.impactCopy p {
+  margin: 0;
+  color: #424242;
+  font-size: clamp(1.15rem, 1.6vw, 1.3rem);
+  line-height: 1.6;
+}
+
+.impactChartWrap {
+  display: grid;
+  width: min(100%, 540px);
+  box-sizing: border-box;
+  justify-self: center;
+}
+
+.impactChart {
+  display: block;
+  width: 100%;
+  height: auto;
+  justify-self: center;
+  overflow: visible;
+}
+
+.impactChartPlane {
+  fill: #f5f1e7;
+  stroke: #e6dfd1;
+  stroke-width: 1.5;
+}
+
+.impactChartPlaneGuide {
+  fill: none;
+  stroke: #e6dfd1;
+  stroke-width: 1.25;
+}
+
+.impactChartAxis {
+  fill: none;
+  stroke: #ded8c9;
+  stroke-width: 2;
+}
+
+.impactBar {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.impactBarGreen .impactBarFront {
+  fill: #b7cfae;
+}
+
+.impactBarGreen .impactBarSide {
+  fill: #91ad88;
+}
+
+.impactBarGreen .impactBarTop {
+  fill: #d1e0ca;
+}
+
+.impactBarPink .impactBarFront {
+  fill: #e8aab8;
+}
+
+.impactBarPink .impactBarSide {
+  fill: #ca8796;
+}
+
+.impactBarPink .impactBarTop {
+  fill: #f2cbd4;
+}
+
+.impactBarYellow .impactBarFront {
+  fill: #eee2b8;
+}
+
+.impactBarYellow .impactBarSide {
+  fill: #cfc18c;
+}
+
+.impactBarYellow .impactBarTop {
+  fill: #f6edcf;
+}
+
+.impactChartAnimated .impactBar {
+  animation: impactBarRise 850ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.impactChartAnimated .impactBarGreen {
+  animation-delay: 100ms;
+}
+
+.impactChartAnimated .impactBarPink {
+  animation-delay: 240ms;
+}
+
+.impactChartAnimated .impactBarYellow {
+  animation-delay: 380ms;
+}
+
+.impactChartLabel {
+  fill: #414141;
+  font-family: var(--font-family);
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.impactAgeValue {
+  fill: #414141;
+  font-family: var(--font-family);
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.impactNote {
+  grid-column: 1 / -1;
+  margin: 0 auto;
+  color: #666;
+  font-size: 14px;
+  text-align: center;
+}
+
+@keyframes impactBarRise {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
 }
 
 .introPanel {
   position: relative;
   container-type: inline-size;
-  height: 2800px;
+  height: 3097px;
   margin-top: 128px;
   overflow: hidden;
   background: #fdfaf2;
@@ -343,23 +613,22 @@
 
 .creamArcText {
   position: absolute;
-  top: -45cqw;
+  top: -48cqw;
   left: 50%;
   z-index: 2;
   display: block;
-  width: 70%;
+  width: 62%;
   aspect-ratio: 1;
   overflow: visible;
-  transform: translateX(-50%) rotate(var(--arc-rotation, 0deg));
-  transform-box: view-box;
-  transform-origin: center;
+  transform: translateX(-50%) rotate(var(--scroll-rotation, 0deg));
+  transform-origin: 50% 50%;
 }
 
 .creamArcLabel {
   font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  font-size: 62px;
+  font-size: 44px;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
 }
 
 .creamArcHeavy {
@@ -436,7 +705,7 @@
 
 .carouselPanel {
   position: absolute;
-  top: clamp(289px, calc(36cqw + 9px), 609px);
+  top: clamp(345px, calc(36cqw + 65px), 665px);
   right: 3%;
   left: 3%;
   z-index: 3;
@@ -1028,7 +1297,7 @@
 
 .upper {
   min-height: 565px;
-  margin-top: 117px;
+  margin-top: 48px;
   padding: 53px 0 100px;
 }
 
@@ -1201,19 +1470,32 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .creamArcText {
+    transform: translateX(-50%);
+  }
+
+  .impactChart .impactBar {
+    animation: none;
+  }
+
   .carouselSlide {
     transition: none;
   }
 
-  .creamArcText {
-    transform: translateX(-50%);
+  .missionVisionCard {
+    transition: none;
+  }
+
+  .missionVisionOutline {
+    transition: none;
   }
 }
 
 @media (min-width: 701px) {
   .page {
-    --shape-size: clamp(88px, 13.5vw, 180px);
-    --shape-gap: clamp(18px, 2.6vw, 34px);
+    --shape-size: clamp(88px, 12.5vw, 180px);
+    --value-shape-size: clamp(112px, 14vw, 220px);
+    --shape-gap: clamp(26px, 3.8vw, 52px);
   }
 
   .tdo {
@@ -1224,14 +1506,18 @@
     font-size: clamp(17px, 2.2vw, 26px);
   }
 
+  .impactCopy h3 {
+    font-size: clamp(17px, 2.2vw, 26px);
+  }
+
   .shapeGrid {
-    max-width: 1060px;
-    gap: clamp(18px, 2.6vw, 34px);
+    max-width: 1120px;
+    gap: clamp(42px, 5.4vw, 76px);
     margin-top: clamp(40px, 4.8vw, 72px);
   }
 
   .shapeRow {
-    gap: clamp(18px, 2.6vw, 34px);
+    gap: var(--shape-gap);
   }
 
 }
@@ -1289,7 +1575,7 @@
 
   .upper {
     min-height: 0;
-    margin-top: clamp(65px, 5vw, 95px);
+    margin-top: 48px;
     padding: 55px 0 140px;
   }
 
@@ -1377,29 +1663,35 @@
 @media (max-width: 700px) {
   .hero {
     height: auto;
-    margin-bottom: 35px;
-    padding: 20px 0 55px;
+    margin-bottom: 20px;
+    padding: 12px 0 28px;
   }
 
   .hero::after {
-    height: 35px;
-    background: radial-gradient(circle at 50% 0, var(--hero-pink) 0 34px, transparent 35px) 0 0 / 70px 35px repeat-x;
+    height: 26px;
+    background: radial-gradient(circle at 50% 0, var(--hero-pink) 0 25px, transparent 26px) 0 0 / 52px 26px repeat-x;
+  }
+
+  .navigation {
+    width: min(100% - 20px, 420px);
+    height: 28px;
   }
 
   .navigation a {
     padding-inline: 5px;
-    font-size: 15px;
+    font-size: 12px;
   }
 
   .heroBody {
-    margin-top: 42px;
-    padding: 0 24px;
+    margin-top: 22px;
+    padding: 0 18px;
+    text-align: center;
   }
 
   .heroTitle {
     max-width: 620px;
     margin: 0 auto;
-    font-size: clamp(40px, 10vw, 52px);
+    font-size: clamp(31px, 8.7vw, 44px);
     line-height: 1.08;
   }
 
@@ -1408,18 +1700,24 @@
   }
 
   .heroSubtitle {
-    margin-top: 16px;
-    font-size: 18px;
+    margin: 12px auto 0;
+    font-size: 15px;
+    line-height: 1.35;
   }
 
   .heroButton {
-    margin-top: 28px;
+    width: 142px;
+    height: 30px;
+    margin-top: 22px;
+    font-size: 11px;
   }
 
   .robot {
     position: static;
     display: block;
-    margin: 30px auto 0;
+    width: 118px;
+    height: auto;
+    margin: 18px auto 0;
   }
 
   .upper {
@@ -1452,35 +1750,140 @@
 
   .tdo {
     min-height: 0;
-    padding: 63px 14px 64px;
+    padding: 36px 12px 40px;
   }
 
   .tdo p {
+    font-size: 12px;
+  }
+
+  .impactCopy h3 {
+    font-size: 12px;
+  }
+
+  .impact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 32px 14px 40px;
+  }
+
+  .impactTitle,
+  .impactNote {
+    grid-column: auto;
+  }
+
+  .impactTitle {
+    font-size: clamp(29px, 8.5vw, 40px);
+    letter-spacing: 0.04em;
+  }
+
+  .impactItem {
+    width: min(100%, 560px);
+    justify-self: center;
+    gap: 12px;
+  }
+
+  .impactCopy {
+    padding: 0;
+    gap: 8px;
+  }
+
+  .impactChartWrap {
+    width: min(calc(100% + 12px), 560px);
+    margin-inline: -6px;
+  }
+
+  .impactChartLabel,
+  .impactAgeValue {
     font-size: 13px;
   }
 
+  .impactCopy p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .missionVision {
+    gap: 18px;
+    margin-top: 30px;
+    padding: 0 12px 34px;
+  }
+
+  .missionVision h2 {
+    font-size: clamp(29px, 8.5vw, 40px);
+    letter-spacing: 0.04em;
+  }
+
+  .missionVisionCircles {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .missionVisionCircle {
+    width: min(100%, 240px);
+  }
+
+  .missionVisionLabel {
+    font-size: clamp(1.2rem, 7vw, 2rem);
+  }
+
+  .missionVisionBack {
+    padding: 26px;
+    font-size: clamp(0.82rem, 4vw, 1rem);
+  }
+
   .introPanel {
-    height: 1560px;
-    margin-top: 96px;
+    height: calc(
+      50vw + 150px + 390px + clamp(300px, calc(76vw - 21px), 360px) + 100px
+    );
+    margin-top: 52px;
+  }
+
+  .introTitle {
+    top: 40px;
+    font-size: clamp(29px, 8.5vw, 42px);
+    letter-spacing: 0.05em;
   }
 
   .creamPiece {
-    top: calc(50vw + 320px);
-    width: calc(100% - 48px);
+    top: calc(50vw + 150px);
+    bottom: 65px;
+    width: calc(100% - 28px);
+  }
+
+  .creamTwinPiece {
+    top: 12px;
+  }
+
+  .creamArcLabel {
+    font-size: 28px;
+  }
+
+  .creamCopy {
+    top: calc(42cqw + 8px);
+    width: min(76%, 430px);
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .introButton {
+    min-width: 130px;
+    min-height: 34px;
+    font-size: 12px;
   }
 
   .carouselPanel {
-    top: 365px;
+    top: 370px;
     right: 2%;
     left: 2%;
-    height: clamp(320px, 76cqw, 420px);
+    height: clamp(300px, 76cqw, 360px);
     gap: 4px;
-    padding: 0 4px 14px;
+    padding: 0 4px 12px;
   }
 
   .carouselHeading p {
     margin-top: 4px;
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .carouselSlide {
@@ -1516,7 +1919,7 @@
   }
 
   .posterCopy h3 {
-    margin: 10px 0 8px;
+    margin: 8px 0 6px;
     font-size: clamp(16px, 4.4vw, 25px);
   }
 
@@ -1572,7 +1975,75 @@
   }
 
   .greenShapeRow {
-    top: calc(50vw + 160px - min(50vw, calc(50cqw - 48px)) - var(--shape-size) - 8px);
+    top: calc(50vw + 160px - min(50vw, calc(50cqw - 48px)) - var(--value-shape-size) - 48px);
     width: calc(100cqw - 96px);
+  }
+
+  .navigation a {
+    font-size: 14px;
+  }
+
+  .heroTitle,
+  .tdo h2,
+  .impactTitle,
+  .introTitle,
+  .carouselHeading h2,
+  .missionVision h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.15;
+  }
+
+  .heroSubtitle,
+  .tdo p,
+  .impactCopy p,
+  .impactNote,
+  .creamCopy,
+  .carouselHeading p {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .heroButton,
+  .introButton {
+    font-size: 14px;
+  }
+
+  .impactCopy h3 {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .missionVisionCircle h3 {
+    font-size: 20px;
+  }
+
+  .creamArcText {
+    top: -50cqw;
+    width: 100%;
+  }
+
+  .creamArcLabel {
+    font-size: 60px;
+  }
+
+  .creamArcSerif {
+    fill: #ffbf2f;
+    font-weight: 400;
+  }
+
+  .creamArcItalic {
+    font-size: 52px;
+    font-weight: 400;
+  }
+
+  .creamArcPink {
+    fill: #f879a4;
+  }
+
+  .carouselPanel {
+    top: 390px;
   }
 }

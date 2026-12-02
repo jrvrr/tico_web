@@ -59,17 +59,16 @@ const shapePaths = {
     "M50 0 A25 25 0 0 1 75 25 A25 25 0 0 1 75 75 A25 25 0 0 1 50 100 A25 25 0 0 1 25 75 A25 25 0 0 1 25 25 A25 25 0 0 1 50 0 Z",
   arch:
     "M25 0 C11.2 0 0 11.2 0 25 V90 A10 10 0 0 0 20 90 A10 10 0 0 0 40 90 A10 10 0 0 0 60 90 A10 10 0 0 0 80 90 A10 10 0 0 0 100 90 V25 C100 11.2 88.8 0 75 0 Z",
+  hourglass:
+    "M282.18 244C297 234.76 306 222.69 306 209.47c0-28.81-42.68-52.16-95.33-52.16s-95.33 23.35-95.33 52.16c0 13.22 9 25.29 23.82 34.48-14.82 9.19-23.82 21.26-23.82 34.48 0 28.81 42.68 52.16 95.33 52.16S306 307.24 306 278.43C306 265.21 297 253.14 282.18 244Z",
   capsuleCross:
     "M25 0 H75 C80.5 0 85 4.5 85 10 V15 H90 C95.5 15 100 19.5 100 25 V75 C100 80.5 95.5 85 90 85 H85 V90 C85 95.5 80.5 100 75 100 H25 C19.5 100 15 95.5 15 90 V85 H10 C4.5 85 0 80.5 0 75 V25 C0 19.5 4.5 15 10 15 H15 V10 C15 4.5 19.5 0 25 0 Z",
 } as const;
 
 type Shape = (typeof shapeRows)[number][number] | "hourglass" | "capsuleCross";
-const greenShapes = [
-  { shape: "flower", label: "Empatía" },
-  { shape: "arch", label: "Tecnología" },
-  { shape: "hourglass", label: "Evidencia" },
-  { shape: "capsuleCross", label: "Accesibilidad" },
-] as const;
+const greenShapes = ["flower", "arch", "hourglass", "capsuleCross"] as const;
+const creamArcTexts = ["Jugar", "Descubrir", "Aprender", "Acompañar"] as const;
+const creamArcConnectors = ["a", "y"] as const;
 
 const carouselSlides = [
   {
@@ -100,14 +99,18 @@ const carouselSlides = [
 
 function ShapeIcon({ shape }: { shape: Shape }) {
   return (
-    <svg viewBox="0 0 100 100" aria-hidden="true">
+    <svg
+      viewBox={shape === "hourglass" ? "0 0 191.66 174.28" : "0 0 100 100"}
+      preserveAspectRatio={shape === "hourglass" ? "none" : undefined}
+      aria-hidden="true"
+    >
       {shape === "circle" ? (
         <circle cx="50" cy="50" r="49" />
       ) : shape === "square" ? (
         <rect x="1" y="1" width="98" height="98" rx="31" />
       ) : shape === "hourglass" ? (
         <>
-          <g fill="var(--value-fill)" stroke="none">
+          <g fill="var(--outline-pink)" stroke="none">
             <ellipse cx="50" cy="29" rx="49" ry="25" />
             <ellipse cx="50" cy="71" rx="49" ry="25" />
           </g>
@@ -128,7 +131,10 @@ export default function Home() {
   const [errors, setErrors] = useState<Errors>({});
   const [validated, setValidated] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
-  const introPanelRef = useRef<HTMLElement | null>(null);
+  const [flippedCards, setFlippedCards] = useState({ mission: false, vision: false });
+  const creamArcTextRef = useRef<SVGSVGElement>(null);
+  const impactSectionRef = useRef<HTMLElement>(null);
+  const missionVisionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const interval = window.setInterval(() => {
@@ -142,35 +148,84 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    let frame = 0;
-    function updateRotation() {
-      const panel = introPanelRef.current;
-      if (!panel) return;
+    const arcText = creamArcTextRef.current;
+    if (!arcText) return;
 
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const { top, height } = panel.getBoundingClientRect();
-        const progress = Math.max(
-          0,
-          Math.min(1, (window.innerHeight - top) / (window.innerHeight + height)),
-        );
-        const alignedProgress = window.innerHeight / (window.innerHeight + height);
-        const rotationProgress = Math.max(
-          0,
-          Math.min(1, (progress - alignedProgress) / (1 - alignedProgress)),
-        );
-        panel.style.setProperty("--arc-rotation", `${rotationProgress * 360}deg`);
-      });
-    }
+    let frame = 0;
+    const updateRotation = () => {
+      frame = 0;
+      const rotation = (window.scrollY * 0.12) % 360;
+      arcText.style.setProperty("--scroll-rotation", `${rotation}deg`);
+    };
+    const handleScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateRotation);
+    };
 
     updateRotation();
-    window.addEventListener("scroll", updateRotation, { passive: true });
-    window.addEventListener("resize", updateRotation);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
     return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", updateRotation);
-      window.removeEventListener("resize", updateRotation);
+      window.removeEventListener("scroll", handleScroll);
+      if (frame) window.cancelAnimationFrame(frame);
     };
+  }, []);
+
+  useEffect(() => {
+    const impactSection = impactSectionRef.current;
+    if (!impactSection) return;
+
+    const animateCharts = () => {
+      impactSection
+        .querySelectorAll(`.${styles.impactChart}`)
+        .forEach((chart) => chart.classList.add(styles.impactChartAnimated));
+    };
+
+    if (!("IntersectionObserver" in window)) {
+      animateCharts();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          animateCharts();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 },
+    );
+
+    observer.observe(impactSection);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const section = missionVisionRef.current;
+    if (!section) return;
+
+    const revealCircles = () => {
+      section
+        .querySelectorAll(`.${styles.missionVisionCircle}`)
+        .forEach((circle) => circle.classList.add(styles.missionVisionCircleVisible));
+    };
+
+    if (!("IntersectionObserver" in window)) {
+      revealCircles();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          revealCircles();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
   }, []);
 
   function update(field: Field, value: string) {
@@ -265,7 +320,118 @@ export default function Home() {
             </section>
 
             <section
-              ref={introPanelRef}
+              ref={impactSectionRef}
+              className={styles.impact}
+              aria-labelledby="impact-title"
+            >
+              <h2 id="impact-title" className={styles.impactTitle}>
+                El impacto del TDO en México
+              </h2>
+              <article className={styles.impactItem}>
+                <div className={styles.impactCopy}>
+                  <h3>¿Cómo puede manifestarse?</h3>
+                  <p>
+                    De acuerdo con una estimación de prevalencia realizada en 2025,
+                    7.7% de los niños, niñas y adolescentes presentan dificultades
+                    de comportamiento que podrían indicar TND.
+                  </p>
+                </div>
+                <div className={styles.impactChartWrap}>
+                  <svg
+                    className={styles.impactChart}
+                    viewBox="0 0 360 292"
+                    role="img"
+                    aria-label="Estimación: comunicación 0.9 por ciento, hacer amigos 3.2 por ciento y control del comportamiento 2.9 por ciento"
+                  >
+                    <path className={styles.impactChartPlane} d="M20 232 32 224 H352 L340 232Z" />
+                    <path className={styles.impactChartPlaneGuide} d="M120 232 132 224 M240 232 252 224" />
+                    <path className={styles.impactChartAxis} d="M20 232 H340" />
+                    <g className={`${styles.impactBar} ${styles.impactBarGreen}`}>
+                      <path className={styles.impactBarSide} d="M86 199 98 191 98 224 86 232Z" />
+                      <path className={styles.impactBarTop} d="M34 199 46 191 98 191 86 199Z" />
+                      <path className={styles.impactBarFront} d="M34 199H86V232H34Z" />
+                    </g>
+                    <g className={`${styles.impactBar} ${styles.impactBarPink}`}>
+                      <path className={styles.impactBarSide} d="M206 114 218 106 218 224 206 232Z" />
+                      <path className={styles.impactBarTop} d="M154 114 166 106 218 106 206 114Z" />
+                      <path className={styles.impactBarFront} d="M154 114H206V232H154Z" />
+                    </g>
+                    <g className={`${styles.impactBar} ${styles.impactBarYellow}`}>
+                      <path className={styles.impactBarSide} d="M326 125 338 117 338 224 326 232Z" />
+                      <path className={styles.impactBarTop} d="M274 125 286 117 338 117 326 125Z" />
+                      <path className={styles.impactBarFront} d="M274 125H326V232H274Z" />
+                    </g>
+                    <text className={styles.impactChartLabel} x="60" y="254" textAnchor="middle">
+                      <tspan x="60">Comunicación</tspan>
+                      <tspan x="60" dy="15">0.9%</tspan>
+                    </text>
+                    <text className={styles.impactChartLabel} x="180" y="254" textAnchor="middle">
+                      <tspan x="180">Hacer amigos</tspan>
+                      <tspan x="180" dy="15">3.2%</tspan>
+                    </text>
+                    <text className={styles.impactChartLabel} x="300" y="254" textAnchor="middle">
+                      <tspan x="300">Control del</tspan>
+                      <tspan x="300" dy="12">comportamiento</tspan>
+                      <tspan x="300" dy="12">2.9%</tspan>
+                    </text>
+                  </svg>
+                </div>
+              </article>
+              <article className={styles.impactItem}>
+                <div className={styles.impactCopy}>
+                  <h3>Edad vulnerable</h3>
+                  <p>
+                    La estimación indica una mayor proporción de señales o
+                    comportamientos correspondientes al trastorno negativista
+                    desafiante en el rango de 5 a 17 años: 8.6%.
+                  </p>
+                </div>
+                <div className={styles.impactChartWrap}>
+                  <svg
+                    className={styles.impactChart}
+                    viewBox="0 0 360 292"
+                    role="img"
+                    aria-label="Estimaciones por edad: de 5 a 17 años, 8.6 por ciento; de 2 a 17 años, 7.7 por ciento; de 2 a 4 años, 3.7 por ciento"
+                  >
+                    <path className={styles.impactChartPlane} d="M20 232 32 224 H352 L340 232Z" />
+                    <path className={styles.impactChartPlaneGuide} d="M120 232 132 224 M240 232 252 224" />
+                    <path className={styles.impactChartAxis} d="M20 232 H340" />
+                    <text className={styles.impactAgeValue} x="60" y="72">8.6%</text>
+                    <g className={`${styles.impactBar} ${styles.impactBarGreen}`}>
+                      <path className={styles.impactBarSide} d="M86 88 98 80 98 224 86 232Z" />
+                      <path className={styles.impactBarTop} d="M34 88 46 80 98 80 86 88Z" />
+                      <path className={styles.impactBarFront} d="M34 88H86V232H34Z" />
+                    </g>
+                    <text className={styles.impactAgeValue} x="180" y="97">7.7%</text>
+                    <g className={`${styles.impactBar} ${styles.impactBarPink}`}>
+                      <path className={styles.impactBarSide} d="M206 113 218 105 218 224 206 232Z" />
+                      <path className={styles.impactBarTop} d="M154 113 166 105 218 105 206 113Z" />
+                      <path className={styles.impactBarFront} d="M154 113H206V232H154Z" />
+                    </g>
+                    <text className={styles.impactAgeValue} x="300" y="164">3.7%</text>
+                    <g className={`${styles.impactBar} ${styles.impactBarYellow}`}>
+                      <path className={styles.impactBarSide} d="M326 180 338 172 338 224 326 232Z" />
+                      <path className={styles.impactBarTop} d="M274 180 286 172 338 172 326 180Z" />
+                      <path className={styles.impactBarFront} d="M274 180H326V232H274Z" />
+                    </g>
+                    <text className={styles.impactChartLabel} x="60" y="254" textAnchor="middle">
+                      <tspan x="60">5–17 años</tspan>
+                    </text>
+                    <text className={styles.impactChartLabel} x="180" y="254" textAnchor="middle">
+                      <tspan x="180">2–17 años</tspan>
+                    </text>
+                    <text className={styles.impactChartLabel} x="300" y="254" textAnchor="middle">
+                      <tspan x="300">2–4 años</tspan>
+                    </text>
+                  </svg>
+                </div>
+              </article>
+              <p className={styles.impactNote}>
+                Cifras presentadas según la estimación de prevalencia de 2025.
+              </p>
+            </section>
+
+            <section
               className={styles.introPanel}
               aria-labelledby="intro-title"
             >
@@ -273,10 +439,9 @@ export default function Home() {
                 Lo que nos mueve
               </h2>
               <div className={styles.greenShapeRow} role="group" aria-label="Lo que nos mueve">
-                {greenShapes.map(({ shape, label }) => (
+                {greenShapes.map((shape) => (
                   <span className={styles.valueShape} key={shape} data-shape={shape}>
                     <ShapeIcon shape={shape} />
-                    <span className={styles.valueShapeLabel}>{label}</span>
                   </span>
                 ))}
               </div>
@@ -288,22 +453,68 @@ export default function Home() {
                   </svg>
                 </div>
                 <svg
+                  ref={creamArcTextRef}
                   className={styles.creamArcText}
                   viewBox="0 0 1000 1000"
                   role="img"
-                  aria-label="Texto decorativo que gira"
+                  aria-label="Jugar a descubrir, aprender y acompañar alrededor de Tico"
                 >
                   <defs>
-                    <path id="cream-title-arc" d="M142 500 A358 358 0 0 0 858 500" />
+                    <path id="cream-title-arc-top" d="M224 224 A390 390 0 0 1 776 224" />
+                    <path id="cream-title-arc-right" d="M776 224 A390 390 0 0 1 776 776" />
+                    <path id="cream-title-arc-bottom" d="M224 776 A390 390 0 0 0 776 776" />
+                    <path id="cream-title-arc-left" d="M224 224 A390 390 0 0 0 224 776" />
+                    <path id="cream-title-connector-top" d="M581 119 A390 390 0 0 1 881 419" />
+                    <path id="cream-title-connector-bottom" d="M139 640 A390 390 0 0 0 351 860" />
                   </defs>
                   <text className={styles.creamArcLabel}>
-                    <textPath href="#cream-title-arc" startOffset="50%" textAnchor="middle">
-                      <tspan className={styles.creamArcHeavy}>Texto 1</tspan>
-                      <tspan className={styles.creamArcItalic} dx="32">a</tspan>
-                      <tspan className={styles.creamArcSerif} dx="32">Texto 2</tspan>
-                      <tspan className={styles.creamArcItalic} dx="32">and</tspan>
-                      <tspan className={styles.creamArcHeavy} dx="32">Texto 3</tspan>
-                      <tspan className={styles.creamArcPink} dx="32">Texto 4</tspan>
+                    <textPath
+                      href="#cream-title-arc-top"
+                      startOffset="50%"
+                      textAnchor="middle"
+                      className={styles.creamArcHeavy}
+                    >
+                      {creamArcTexts[0]}
+                    </textPath>
+                    <textPath
+                      href="#cream-title-connector-top"
+                      startOffset="50%"
+                      textAnchor="middle"
+                      className={styles.creamArcItalic}
+                    >
+                      {creamArcConnectors[0]}
+                    </textPath>
+                    <textPath
+                      href="#cream-title-arc-right"
+                      startOffset="50%"
+                      textAnchor="middle"
+                      className={styles.creamArcSerif}
+                    >
+                      {creamArcTexts[1]}
+                    </textPath>
+                    <textPath
+                      href="#cream-title-arc-bottom"
+                      startOffset="50%"
+                      textAnchor="middle"
+                      className={styles.creamArcHeavy}
+                    >
+                      {creamArcTexts[2]}
+                    </textPath>
+                    <textPath
+                      href="#cream-title-connector-bottom"
+                      startOffset="50%"
+                      textAnchor="middle"
+                      className={styles.creamArcItalic}
+                    >
+                      {creamArcConnectors[1]}
+                    </textPath>
+                    <textPath
+                      href="#cream-title-arc-left"
+                      startOffset="50%"
+                      textAnchor="middle"
+                      className={styles.creamArcPink}
+                    >
+                      {creamArcTexts[3]}
                     </textPath>
                   </text>
                 </svg>
@@ -391,6 +602,70 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
+              </div>
+            </section>
+
+            <section
+              ref={missionVisionRef}
+              className={styles.missionVision}
+              aria-labelledby="mission-vision-title"
+            >
+              <h2 id="mission-vision-title">Misión y visión</h2>
+              <div className={styles.missionVisionCircles}>
+                <button
+                  type="button"
+                  className={`${styles.missionVisionCircle} ${styles.missionCircle}`}
+                  aria-label={flippedCards.mission ? "Volver a mostrar Misión" : "Descubrir la Misión"}
+                  aria-pressed={flippedCards.mission}
+                  onClick={() =>
+                    setFlippedCards((current) => ({ ...current, mission: !current.mission }))
+                  }
+                >
+                  <span
+                    className={`${styles.missionVisionCard} ${
+                      flippedCards.mission ? styles.missionVisionCardFlipped : ""
+                    }`}
+                  >
+                    <span className={`${styles.missionVisionFace} ${styles.missionVisionFront}`} aria-hidden={flippedCards.mission}>
+                      <svg className={styles.missionVisionOutline} viewBox="0 0 100 100" aria-hidden="true">
+                        <circle cx="50" cy="50" r="45" />
+                      </svg>
+                      <span className={styles.missionVisionLabel}>Misión</span>
+                    </span>
+                    <span className={`${styles.missionVisionFace} ${styles.missionVisionBack}`} aria-hidden={!flippedCards.mission}>
+                      <span>
+                        Acompañar el desarrollo de niñas y niños mediante el juego, la creatividad y experiencias accesibles.
+                      </span>
+                    </span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.missionVisionCircle} ${styles.visionCircle}`}
+                  aria-label={flippedCards.vision ? "Volver a mostrar Visión" : "Descubrir la Visión"}
+                  aria-pressed={flippedCards.vision}
+                  onClick={() =>
+                    setFlippedCards((current) => ({ ...current, vision: !current.vision }))
+                  }
+                >
+                  <span
+                    className={`${styles.missionVisionCard} ${
+                      flippedCards.vision ? styles.missionVisionCardFlipped : ""
+                    }`}
+                  >
+                    <span className={`${styles.missionVisionFace} ${styles.missionVisionFront}`} aria-hidden={flippedCards.vision}>
+                      <svg className={styles.missionVisionOutline} viewBox="0 0 100 100" aria-hidden="true">
+                        <circle cx="50" cy="50" r="45" />
+                      </svg>
+                      <span className={styles.missionVisionLabel}>Visión</span>
+                    </span>
+                    <span className={`${styles.missionVisionFace} ${styles.missionVisionBack}`} aria-hidden={!flippedCards.vision}>
+                      <span>
+                        Ser un referente en experiencias inclusivas que potencien el aprendizaje y bienestar de cada niña y niño.
+                      </span>
+                    </span>
+                  </span>
+                </button>
               </div>
             </section>
 
