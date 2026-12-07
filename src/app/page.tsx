@@ -59,21 +59,13 @@ const shapePaths = {
     "M50 0 A25 25 0 0 1 75 25 A25 25 0 0 1 75 75 A25 25 0 0 1 50 100 A25 25 0 0 1 25 75 A25 25 0 0 1 25 25 A25 25 0 0 1 50 0 Z",
   arch:
     "M25 0 C11.2 0 0 11.2 0 25 V90 A10 10 0 0 0 20 90 A10 10 0 0 0 40 90 A10 10 0 0 0 60 90 A10 10 0 0 0 80 90 A10 10 0 0 0 100 90 V25 C100 11.2 88.8 0 75 0 Z",
-  hourglass:
-    "M282.18 244C297 234.76 306 222.69 306 209.47c0-28.81-42.68-52.16-95.33-52.16s-95.33 23.35-95.33 52.16c0 13.22 9 25.29 23.82 34.48-14.82 9.19-23.82 21.26-23.82 34.48 0 28.81 42.68 52.16 95.33 52.16S306 307.24 306 278.43C306 265.21 297 253.14 282.18 244Z",
   capsuleCross:
     "M25 0 H75 C80.5 0 85 4.5 85 10 V15 H90 C95.5 15 100 19.5 100 25 V75 C100 80.5 95.5 85 90 85 H85 V90 C85 95.5 80.5 100 75 100 H25 C19.5 100 15 95.5 15 90 V85 H10 C4.5 85 0 80.5 0 75 V25 C0 19.5 4.5 15 10 15 H15 V10 C15 4.5 19.5 0 25 0 Z",
 } as const;
 
-type Shape = (typeof shapeRows)[number][number] | "hourglass" | "capsuleCross";
-const greenShapes = [
-  { shape: "flower", label: "Empatía" },
-  { shape: "arch", label: "Tecnología" },
-  { shape: "hourglass", label: "Evidencia" },
-  { shape: "capsuleCross", label: "Accesibilidad" },
-] as const;
-
-const creamArcTexts = ["JUGAR", "DESCUBRIR", "APRENDER", "ACOMPAÑAR"] as const;
+type Shape = (typeof shapeRows)[number][number] | "pieza_rosa" | "capsuleCross";
+const greenShapes = ["flower", "arch", "pieza_rosa", "capsuleCross"] as const;
+const creamArcTexts = ["Jugar", "Descubrir", "Aprender", "Acompañar"] as const;
 const creamArcConnectors = ["a", "y"] as const;
 
 const carouselSlides = [
@@ -104,21 +96,26 @@ const carouselSlides = [
 ] as const;
 
 function ShapeIcon({ shape }: { shape: Shape }) {
+  if (shape === "pieza_rosa") {
+    return (
+      <Image
+        src="/assets/svg/pieza_rosa.svg"
+        alt=""
+        aria-hidden="true"
+        width={192}
+        height={174}
+      />
+    );
+  }
+
   return (
-    <svg
-      viewBox={shape === "hourglass" ? "0 0 191.66 174.28" : "0 0 100 100"}
-      preserveAspectRatio={shape === "hourglass" ? "none" : undefined}
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 100 100" aria-hidden="true">
       {shape === "circle" ? (
         <circle cx="50" cy="50" r="49" />
       ) : shape === "square" ? (
         <rect x="1" y="1" width="98" height="98" rx="31" />
       ) : (
-        <path
-          d={shapePaths[shape]}
-          transform={shape === "hourglass" ? "translate(-114.84 -156.81)" : undefined}
-        />
+        <path d={shapePaths[shape]} />
       )}
     </svg>
   );
@@ -437,10 +434,9 @@ export default function Home() {
                 Lo que nos mueve
               </h2>
               <div className={styles.greenShapeRow} role="group" aria-label="Lo que nos mueve">
-                {greenShapes.map(({ shape, label }) => (
+                {greenShapes.map((shape) => (
                   <span className={styles.valueShape} key={shape} data-shape={shape}>
                     <ShapeIcon shape={shape} />
-                    <span className={styles.valueShapeLabel}>{label}</span>
                   </span>
                 ))}
               </div>
@@ -626,6 +622,9 @@ export default function Home() {
                     }`}
                   >
                     <span className={`${styles.missionVisionFace} ${styles.missionVisionFront}`} aria-hidden={flippedCards.mission}>
+                      <svg className={styles.missionVisionOutline} viewBox="0 0 100 100" aria-hidden="true">
+                        <circle cx="50" cy="50" r="45" />
+                      </svg>
                       <span className={styles.missionVisionLabel}>Misión</span>
                     </span>
                     <span className={`${styles.missionVisionFace} ${styles.missionVisionBack}`} aria-hidden={!flippedCards.mission}>
@@ -650,6 +649,9 @@ export default function Home() {
                     }`}
                   >
                     <span className={`${styles.missionVisionFace} ${styles.missionVisionFront}`} aria-hidden={flippedCards.vision}>
+                      <svg className={styles.missionVisionOutline} viewBox="0 0 100 100" aria-hidden="true">
+                        <circle cx="50" cy="50" r="45" />
+                      </svg>
                       <span className={styles.missionVisionLabel}>Visión</span>
                     </span>
                     <span className={`${styles.missionVisionFace} ${styles.missionVisionBack}`} aria-hidden={!flippedCards.vision}>
