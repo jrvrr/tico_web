@@ -817,12 +817,11 @@ export default function Home() {
               </a>
             </div>
 
-            <a className={styles.footerWordmark} href="#inicio" aria-label="Tico, ir al inicio">
-              Tico<span aria-hidden="true">.</span>
-            </a>
-
-            <div className={styles.footerBottom}>
-              <nav aria-label="Enlaces del pie de página">
+            <div className={styles.footerBrandRow}>
+              <a className={styles.footerWordmark} href="#inicio" aria-label="Tico, ir al inicio">
+                Tico<span aria-hidden="true">.</span>
+              </a>
+              <nav className={styles.footerNavigation} aria-label="Enlaces del pie de página">
                 <ul className={styles.footerLinks}>
                   <li><a href="#inicio">Inicio</a></li>
                   <li><a href="#tdo">TDO</a></li>
@@ -830,6 +829,9 @@ export default function Home() {
                   <li><a href="#equipo">Equipo</a></li>
                 </ul>
               </nav>
+            </div>
+
+            <div className={styles.footerBottom}>
               <p className={styles.footerCredit}>Tico · Bienestar emocional y desarrollo infantil</p>
             </div>
           </footer>

@@ -660,7 +660,7 @@
 
 .creamTwinPiece {
   position: absolute;
-  top: -10cqw;
+  top: -17cqw;
   left: 50%;
   z-index: 1;
   width: clamp(64px, 16%, 225px);
@@ -1567,14 +1567,28 @@
   text-underline-offset: 4px;
 }
 
+.footerBrandRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin: auto 0;
+}
+
+.footerNavigation {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 5px;
+}
+
 .footerWordmark {
   display: block;
   width: fit-content;
-  margin: auto 0;
+  margin: 0;
   color: white;
-  font-size: clamp(5rem, 20vw, 18rem);
+  font-size: clamp(5rem, 22vw, 22rem);
   font-weight: 800;
-  letter-spacing: -0.075em;
+  letter-spacing: 0.02em;
   line-height: 0.82;
   text-decoration: none;
 }
@@ -1585,9 +1599,7 @@
 
 .footerBottom {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  justify-content: flex-end;
   padding-top: 16px;
 }
 
@@ -1968,7 +1980,17 @@
   }
 
   .footerWordmark {
-    font-size: clamp(5rem, 22vw, 9rem);
+    font-size: clamp(5.5rem, 24vw, 10rem);
+  }
+
+  .footerBrandRow {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .footerNavigation {
+    align-self: flex-end;
   }
 
   .footerBottom {
@@ -2172,7 +2194,7 @@
   }
 
   .creamTwinPiece {
-    top: 12px;
+    top: 0;
   }
 
   .creamArcLabel {
