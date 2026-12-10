@@ -127,9 +127,9 @@ export default function Home() {
   const [validated, setValidated] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
   const [flippedCards, setFlippedCards] = useState({ mission: false, vision: false });
+  const [interactedCards, setInteractedCards] = useState({ mission: false, vision: false });
   const creamArcTextRef = useRef<SVGSVGElement>(null);
-  const impactSectionRef = useRef<HTMLElement>(null);
-  const missionVisionRef = useRef<HTMLElement>(null);
+  const scrollEffectsRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const interval = window.setInterval(() => {
@@ -166,60 +166,43 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    const impactSection = impactSectionRef.current;
-    if (!impactSection) return;
+    const main = scrollEffectsRef.current;
+    if (!main) return;
 
-    const animateCharts = () => {
-      impactSection
-        .querySelectorAll(`.${styles.impactChart}`)
-        .forEach((chart) => chart.classList.add(styles.impactChartAnimated));
+    const targets = main.querySelectorAll<HTMLElement>("[data-scroll-effect]");
+    const reveal = (target: HTMLElement) => {
+      target.classList.add(styles.scrollEffectVisible);
+
+      if (target.dataset.scrollEffect === "impact") {
+        target
+          .querySelectorAll(`.${styles.impactChart}`)
+          .forEach((chart) => chart.classList.add(styles.impactChartAnimated));
+      }
+
+      if (target.dataset.scrollEffect === "mission") {
+        target
+          .querySelectorAll(`.${styles.missionVisionCircle}`)
+          .forEach((circle) => circle.classList.add(styles.missionVisionCircleVisible));
+      }
     };
 
     if (!("IntersectionObserver" in window)) {
-      animateCharts();
+      targets.forEach(reveal);
       return;
     }
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          animateCharts();
-          observer.disconnect();
-        }
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          reveal(entry.target as HTMLElement);
+          observer.unobserve(entry.target);
+        });
       },
-      { threshold: 0.1 },
+      { threshold: 0.12 },
     );
 
-    observer.observe(impactSection);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const section = missionVisionRef.current;
-    if (!section) return;
-
-    const revealCircles = () => {
-      section
-        .querySelectorAll(`.${styles.missionVisionCircle}`)
-        .forEach((circle) => circle.classList.add(styles.missionVisionCircleVisible));
-    };
-
-    if (!("IntersectionObserver" in window)) {
-      revealCircles();
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          revealCircles();
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 },
-    );
-
-    observer.observe(section);
+    targets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
   }, []);
 
@@ -297,8 +280,13 @@ export default function Home() {
             </div>
           </header>
 
-          <main>
-            <section id="tdo" className={styles.tdo} aria-labelledby="tdo-title">
+          <main ref={scrollEffectsRef}>
+            <section
+              id="tdo"
+              className={styles.tdo}
+              data-scroll-effect="tdo"
+              aria-labelledby="tdo-title"
+            >
               <h2 id="tdo-title">Conoce el TDO</h2>
               <p>Comprender es el primer paso para acompañar.</p>
               <div className={styles.shapeGrid} aria-hidden="true">
@@ -315,8 +303,8 @@ export default function Home() {
             </section>
 
             <section
-              ref={impactSectionRef}
               className={styles.impact}
+              data-scroll-effect="impact"
               aria-labelledby="impact-title"
             >
               <h2 id="impact-title" className={styles.impactTitle}>
@@ -428,6 +416,7 @@ export default function Home() {
 
             <section
               className={styles.introPanel}
+              data-scroll-effect="intro"
               aria-labelledby="intro-title"
             >
               <h2 id="intro-title" className={styles.introTitle}>
@@ -523,7 +512,7 @@ export default function Home() {
                     Conoce el proyecto
                   </a>
                 </div>
-                <div className={styles.carouselPanel}>
+                <div className={styles.carouselPanel} data-scroll-effect="carousel">
                   <div className={styles.carouselHeading}>
                     <h2>Un mundo de ideas</h2>
                     <p>Explora los diseños de Tico</p>
@@ -601,20 +590,23 @@ export default function Home() {
             </section>
 
             <section
-              ref={missionVisionRef}
               className={styles.missionVision}
+              data-scroll-effect="mission"
               aria-labelledby="mission-vision-title"
             >
               <h2 id="mission-vision-title">Misión y visión</h2>
               <div className={styles.missionVisionCircles}>
                 <button
                   type="button"
-                  className={`${styles.missionVisionCircle} ${styles.missionCircle}`}
+                  className={`${styles.missionVisionCircle} ${styles.missionCircle} ${
+                    interactedCards.mission ? styles.missionVisionCircleInteracted : ""
+                  }`}
                   aria-label={flippedCards.mission ? "Volver a mostrar Misión" : "Descubrir la Misión"}
                   aria-pressed={flippedCards.mission}
-                  onClick={() =>
+                  onClick={() => {
+                    setInteractedCards((current) => ({ ...current, mission: true }));
                     setFlippedCards((current) => ({ ...current, mission: !current.mission }))
-                  }
+                  }}
                 >
                   <span
                     className={`${styles.missionVisionCard} ${
@@ -636,12 +628,15 @@ export default function Home() {
                 </button>
                 <button
                   type="button"
-                  className={`${styles.missionVisionCircle} ${styles.visionCircle}`}
+                  className={`${styles.missionVisionCircle} ${styles.visionCircle} ${
+                    interactedCards.vision ? styles.missionVisionCircleInteracted : ""
+                  }`}
                   aria-label={flippedCards.vision ? "Volver a mostrar Visión" : "Descubrir la Visión"}
                   aria-pressed={flippedCards.vision}
-                  onClick={() =>
+                  onClick={() => {
+                    setInteractedCards((current) => ({ ...current, vision: true }));
                     setFlippedCards((current) => ({ ...current, vision: !current.vision }))
-                  }
+                  }}
                 >
                   <span
                     className={`${styles.missionVisionCard} ${
@@ -664,7 +659,12 @@ export default function Home() {
               </div>
             </section>
 
-            <section id="proyecto" className={styles.upper} aria-labelledby="page-title">
+            <section
+              id="proyecto"
+              className={styles.upper}
+              data-scroll-effect="project"
+              aria-labelledby="page-title"
+            >
               <h2 id="page-title" className={styles.title}>
                 Alianzas que transforman
               </h2>
@@ -809,7 +809,32 @@ export default function Home() {
             </section>
           </main>
 
-          <footer className={styles.footer} aria-label="Pie de página" />
+          <footer className={styles.footer} aria-label="Pie de página">
+            <div className={styles.footerTop}>
+              <p className={styles.footerContactIntro}>¿Tienes una pregunta o quieres colaborar?</p>
+              <a className={styles.footerEmail} href="mailto:soytico.support@gmail.com">
+                soytico.support@gmail.com
+              </a>
+            </div>
+
+            <div className={styles.footerBrandRow}>
+              <a className={styles.footerWordmark} href="#inicio" aria-label="Tico, ir al inicio">
+                Tico<span aria-hidden="true">.</span>
+              </a>
+              <nav className={styles.footerNavigation} aria-label="Enlaces del pie de página">
+                <ul className={styles.footerLinks}>
+                  <li><a href="#inicio">Inicio</a></li>
+                  <li><a href="#tdo">TDO</a></li>
+                  <li><a href="#proyecto">Proyecto</a></li>
+                  <li><a href="#equipo">Equipo</a></li>
+                </ul>
+              </nav>
+            </div>
+
+            <div className={styles.footerBottom}>
+              <p className={styles.footerCredit}>Tico · Bienestar emocional y desarrollo infantil</p>
+            </div>
+          </footer>
         </div>
       </div>
     </div>
