@@ -170,33 +170,31 @@ export default function Home() {
     if (!main) return;
 
     const targets = main.querySelectorAll<HTMLElement>("[data-scroll-effect]");
-    const reveal = (target: HTMLElement) => {
-      target.classList.add(styles.scrollEffectVisible);
+    const setVisibility = (target: HTMLElement, isVisible: boolean) => {
+      target.classList.toggle(styles.scrollEffectVisible, isVisible);
 
       if (target.dataset.scrollEffect === "impact") {
         target
           .querySelectorAll(`.${styles.impactChart}`)
-          .forEach((chart) => chart.classList.add(styles.impactChartAnimated));
+          .forEach((chart) => chart.classList.toggle(styles.impactChartAnimated, isVisible));
       }
 
       if (target.dataset.scrollEffect === "mission") {
         target
           .querySelectorAll(`.${styles.missionVisionCircle}`)
-          .forEach((circle) => circle.classList.add(styles.missionVisionCircleVisible));
+          .forEach((circle) => circle.classList.toggle(styles.missionVisionCircleVisible, isVisible));
       }
     };
 
     if (!("IntersectionObserver" in window)) {
-      targets.forEach(reveal);
+      targets.forEach((target) => setVisibility(target, true));
       return;
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          reveal(entry.target as HTMLElement);
-          observer.unobserve(entry.target);
+          setVisibility(entry.target as HTMLElement, entry.isIntersecting);
         });
       },
       { threshold: 0.12 },
@@ -810,6 +808,76 @@ export default function Home() {
           </main>
 
           <footer className={styles.footer} aria-label="Pie de página">
+            <svg
+              className={styles.footerBubbles}
+              viewBox="0 0 1600 450"
+              preserveAspectRatio="xMidYMid slice"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <defs>
+                <radialGradient id="footerBubbleGradient" cx="32%" cy="27%" r="78%">
+                  <stop offset="0%" stopColor="#e4f6ff" />
+                  <stop offset="18%" stopColor="#a8daf6" />
+                  <stop offset="58%" stopColor="#69a8dd" />
+                  <stop offset="100%" stopColor="#275b91" />
+                </radialGradient>
+                <pattern id="footerBubbleDots" width="8" height="8" patternUnits="userSpaceOnUse">
+                  <circle cx="1.5" cy="1.5" r="0.7" fill="#eaf6ff" opacity="0.5" />
+                </pattern>
+                <filter id="footerBubbleGoo" x="-25%" y="-25%" width="150%" height="150%">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur" />
+                  <feColorMatrix
+                    in="blur"
+                    mode="matrix"
+                    values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 24 -10"
+                    result="goo"
+                  />
+                  <feBlend in="SourceGraphic" in2="goo" />
+                </filter>
+                <symbol id="footerBubbleSphere" viewBox="0 0 200 200">
+                  <circle cx="100" cy="100" r="96" fill="url(#footerBubbleGradient)" />
+                  <circle cx="100" cy="100" r="96" fill="url(#footerBubbleDots)" opacity="0.35" />
+                  <ellipse cx="56" cy="55" rx="14" ry="25" transform="rotate(24 56 55)" fill="white" opacity="0.72" />
+                  <ellipse cx="86" cy="43" rx="7" ry="11" fill="white" opacity="0.86" />
+                  <ellipse cx="47" cy="78" rx="5" ry="9" fill="white" opacity="0.42" />
+                </symbol>
+              </defs>
+
+              <g className={styles.footerBubbleCloud} filter="url(#footerBubbleGoo)">
+                <g className={styles.footerBubbleDriftA}>
+                  <use href="#footerBubbleSphere" x="540" y="216" width="140" height="140" />
+                </g>
+                <g className={styles.footerBubbleDriftB}>
+                  <use href="#footerBubbleSphere" x="620" y="204" width="120" height="120" />
+                </g>
+                <g className={styles.footerBubbleDriftC}>
+                  <use href="#footerBubbleSphere" x="700" y="238" width="96" height="96" />
+                </g>
+                <g className={styles.footerBubbleDriftA}>
+                  <use href="#footerBubbleSphere" x="775" y="287" width="70" height="70" />
+                </g>
+                <g className={styles.footerBubbleDriftB}>
+                  <use href="#footerBubbleSphere" x="1157" y="122" width="116" height="116" />
+                </g>
+                <g className={styles.footerBubbleDriftC}>
+                  <use href="#footerBubbleSphere" x="1228" y="152" width="104" height="104" />
+                </g>
+                <g className={styles.footerBubbleDriftA}>
+                  <use href="#footerBubbleSphere" x="1300" y="139" width="80" height="80" />
+                </g>
+                <g className={styles.footerBubbleDriftB}>
+                  <use href="#footerBubbleSphere" x="983" y="298" width="64" height="64" />
+                </g>
+                <g className={styles.footerBubbleDriftC}>
+                  <use href="#footerBubbleSphere" x="1474" y="274" width="52" height="52" />
+                </g>
+                <g className={styles.footerBubbleDriftA}>
+                  <use href="#footerBubbleSphere" x="441" y="186" width="48" height="48" />
+                </g>
+              </g>
+            </svg>
+
             <div className={styles.footerTop}>
               <p className={styles.footerContactIntro}>¿Tienes una pregunta o quieres colaborar?</p>
               <a className={styles.footerEmail} href="mailto:soytico.support@gmail.com">

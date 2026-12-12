@@ -1525,6 +1525,7 @@
 
 .footer {
   position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1535,14 +1536,55 @@
   color: white;
 }
 
+.footerBubbles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.footer > :not(.footerBubbles) {
+  position: relative;
+  z-index: 1;
+}
+
 .footer::before {
   position: absolute;
   top: -29px;
   right: 0;
   left: 0;
+  z-index: 2;
   height: 30px;
   background: radial-gradient(circle at 50% 100%, var(--deep-blue) 29px, transparent 30px) 0 0 / 59px 30px repeat-x;
   content: "";
+}
+
+.footerBubbleCloud {
+  opacity: 0.58;
+}
+
+.footerBubbleDriftA,
+.footerBubbleDriftB,
+.footerBubbleDriftC {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.footerBubbleDriftA {
+  animation: footerBubbleDriftA 7.5s ease-in-out infinite;
+}
+
+.footerBubbleDriftB {
+  animation: footerBubbleDriftB 8.5s ease-in-out infinite;
+  animation-delay: -2.5s;
+}
+
+.footerBubbleDriftC {
+  animation: footerBubbleDriftC 7s ease-in-out infinite;
+  animation-delay: -4.5s;
 }
 
 .footerTop {
@@ -1766,9 +1808,33 @@
   to { opacity: 1; transform: rotate(0) scale(1); }
 }
 
+@keyframes footerBubbleDriftA {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(18px, -18px) scale(1.04); }
+  50% { transform: translate(28px, -4px) scale(1.06); }
+  75% { transform: translate(18px, 26px) scale(1.02); }
+}
+
+@keyframes footerBubbleDriftB {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-24px, 12px) scale(1.03); }
+  50% { transform: translate(-34px, -8px) scale(1.04); }
+  75% { transform: translate(-8px, -24px) scale(0.98); }
+}
+
+@keyframes footerBubbleDriftC {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(24px, 16px) scale(1.04); }
+  50% { transform: translate(20px, 30px) scale(1.02); }
+  75% { transform: translate(-20px, 14px) scale(0.98); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .heroBody > div,
   .robot,
+  .footerBubbleDriftA,
+  .footerBubbleDriftB,
+  .footerBubbleDriftC,
   [data-scroll-effect].scrollEffectVisible,
   [data-scroll-effect].scrollEffectVisible * {
     animation: none !important;
@@ -2188,7 +2254,7 @@
   }
 
   .creamPiece {
-    top: calc(50vw + 150px);
+    top: calc(50vw + 170px);
     bottom: 65px;
     width: calc(100% - 28px);
   }
