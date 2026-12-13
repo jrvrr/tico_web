@@ -15,6 +15,11 @@ body {
   min-height: 100%;
 }
 
+html {
+  overflow-y: scroll;
+  -webkit-overflow-scrolling: touch;
+}
+
 body {
   font-family: var(--font-family);
 }
