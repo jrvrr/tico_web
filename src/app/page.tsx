@@ -48,10 +48,61 @@ function validateField(field: Field, value: string) {
   return validate({ ...initialValues, [field]: value })[field];
 }
 
-const shapeRows = [
-  ["flower", "circle", "arch", "square", "flower"],
-  ["arch", "square", "circle", "arch"],
-  ["square", "flower", "circle"],
+const tdoFigureRows = [
+  [
+    {
+      shape: "flower",
+      info: {
+        title: "No es un episodio",
+        text: "Se evalúa un patrón persistente, no un desacuerdo aislado.",
+      },
+    },
+    { shape: "circle", info: null },
+    {
+      shape: "arch",
+      info: {
+        title: "Duración",
+        text: "Los criterios consideran al menos seis meses de conducta persistente.",
+      },
+    },
+    { shape: "square", info: null },
+    {
+      shape: "flower",
+      info: {
+        title: "Contexto",
+        text: "Familia y escuela aportan observaciones de distintas situaciones.",
+      },
+    },
+  ],
+  [
+    { shape: "arch", info: null },
+    {
+      shape: "square",
+      info: {
+        title: "Señales parecidas",
+        text: "Ansiedad, depresión, TDAH o dificultades de aprendizaje pueden parecerse.",
+      },
+    },
+    { shape: "circle", info: null },
+    {
+      shape: "arch",
+      info: {
+        title: "Causas",
+        text: "Influyen distintos factores; no existe una causa única conocida.",
+      },
+    },
+  ],
+  [
+    { shape: "flower", info: null },
+    {
+      shape: "square",
+      info: {
+        title: "Apoyo",
+        text: "Puede incluir orientación familiar y estrategias conductuales.",
+      },
+    },
+    { shape: "circle", info: null },
+  ],
 ] as const;
 
 const shapePaths = {
@@ -63,7 +114,7 @@ const shapePaths = {
     "M25 0 H75 C80.5 0 85 4.5 85 10 V15 H90 C95.5 15 100 19.5 100 25 V75 C100 80.5 95.5 85 90 85 H85 V90 C85 95.5 80.5 100 75 100 H25 C19.5 100 15 95.5 15 90 V85 H10 C4.5 85 0 80.5 0 75 V25 C0 19.5 4.5 15 10 15 H15 V10 C15 4.5 19.5 0 25 0 Z",
 } as const;
 
-type Shape = (typeof shapeRows)[number][number] | "pieza_rosa" | "capsuleCross";
+type Shape = (typeof tdoFigureRows)[number][number]["shape"] | "pieza_rosa" | "capsuleCross";
 const greenShapes = ["flower", "arch", "pieza_rosa", "capsuleCross"] as const;
 const creamArcTexts = ["Jugar", "Descubrir", "Aprender", "Acompañar"] as const;
 const creamArcConnectors = ["a", "y"] as const;
@@ -249,33 +300,67 @@ export default function Home() {
 
           <header id="inicio" className={styles.hero}>
             <nav className={styles.navigation} aria-label="Navegación principal">
-              <a href="#inicio">Inicio</a>
-              <a href="#tdo">TDO</a>
-              <a href="#proyecto">Proyecto</a>
-              <a href="#equipo">Equipo</a>
+              <a className={styles.navBrand} href="#inicio" aria-label="TICO, ir al inicio">
+                TICO
+              </a>
+              <ul className={styles.navigationLinks}>
+                <li><a href="#inicio" aria-current="page">Inicio</a></li>
+                <li><a href="#tdo">TDO</a></li>
+                <li><a href="#proyecto">Proyecto</a></li>
+                <li><a href="#equipo">Equipo</a></li>
+              </ul>
             </nav>
 
             <div className={styles.heroBody}>
-              <div>
+              <div className={styles.heroCopy}>
                 <h1 className={styles.heroTitle}>
-                  Acompañamiento que transforma.
+                  Jugar, conectar y acompañar.
                 </h1>
                 <p className={styles.heroSubtitle}>
-                  Tecnología para acompañar el bienestar emocional y el desarrollo infantil.
+                  TICO propone un videojuego con IA para acompañar a niñas y niños con Trastorno Desafiante Oposicionista.
                 </p>
-                <a className={styles.heroButton} href="#proyecto">
-                  Conoce el proyecto
-                </a>
+                <div className={styles.heroActions}>
+                  <a className={`${styles.heroButton} ${styles.heroButtonPrimary}`} href="#proyecto">
+                    Conoce TICO
+                  </a>
+                  <a className={`${styles.heroButton} ${styles.heroButtonSecondary}`} href="#tdo">
+                    ¿Qué es el TDO?
+                  </a>
+                </div>
               </div>
-              <Image
-                className={styles.robot}
-                src="/assets/png/tico.png"
-                alt="Tico"
-                width={180}
-                height={224}
-                priority
-              />
+              <div className={styles.robotScene}>
+                <span className={styles.robotHalo} aria-hidden="true" />
+                <span className={`${styles.heroAccent} ${styles.heroAccentFlower}`} aria-hidden="true">
+                  <Image src="/assets/svg/pieza_rosa.svg" alt="" width={192} height={174} />
+                </span>
+                <svg
+                  className={`${styles.heroAccent} ${styles.heroAccentSpark}`}
+                  viewBox="0 0 48 48"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M24 2c2.7 12.2 7.8 17.3 22 22-14.2 4.7-19.3 9.8-22 22C21.3 33.8 16.2 28.7 2 24 16.2 19.3 21.3 14.2 24 2Z" />
+                </svg>
+                <span className={`${styles.heroAccent} ${styles.heroAccentDot}`} aria-hidden="true" />
+                <Image
+                  className={styles.robot}
+                  src="/assets/png/tico.png"
+                  alt="TICO, robot azul con una mano levantada"
+                  width={555}
+                  height={715}
+                  priority
+                />
+              </div>
             </div>
+            <svg
+              className={styles.heroWave}
+              viewBox="0 0 1440 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M0 0H1440V46C1355 42 1318 32 1240 41 1155 51 1124 72 1014 68 910 64 891 43 789 45 674 48 634 73 520 70 408 67 361 49 268 48 158 47 98 64 0 61Z" />
+            </svg>
           </header>
 
           <main ref={scrollEffectsRef}>
@@ -287,13 +372,24 @@ export default function Home() {
             >
               <h2 id="tdo-title">Conoce el TDO</h2>
               <p>Comprender es el primer paso para acompañar.</p>
-              <div className={styles.shapeGrid} aria-hidden="true">
-                {shapeRows.map((row, rowIndex) => (
+              <div className={styles.shapeGrid}>
+                {tdoFigureRows.map((row, rowIndex) => (
                   <div className={styles.shapeRow} key={rowIndex}>
-                    {row.map((shape, shapeIndex) => (
-                      <span className={styles.shape} key={shapeIndex} data-shape={shape}>
-                        <ShapeIcon shape={shape} />
-                      </span>
+                    {row.map((figure, figureIndex) => (
+                      <div
+                        className={styles.shape}
+                        key={`${figure.shape}-${figureIndex}`}
+                        data-shape={figure.shape}
+                        aria-hidden={!figure.info}
+                      >
+                        <ShapeIcon shape={figure.shape} />
+                        {figure.info && (
+                          <div className={styles.shapeInfo}>
+                            <h3>{figure.info.title}</h3>
+                            <p>{figure.info.text}</p>
+                          </div>
+                        )}
+                      </div>
                     ))}
                   </div>
                 ))}
@@ -413,6 +509,7 @@ export default function Home() {
             </section>
 
             <section
+              id="proyecto"
               className={styles.introPanel}
               data-scroll-effect="intro"
               aria-labelledby="intro-title"
@@ -428,12 +525,13 @@ export default function Home() {
                 ))}
               </div>
               <div className={styles.creamPiece}>
-                <div className={styles.creamTwinPiece} aria-hidden="true">
-                  <svg viewBox="0 0 220 350">
-                    <circle className={styles.creamTwinBottom} cx="110" cy="240" r="110" />
-                    <circle className={styles.creamTwinTop} cx="110" cy="110" r="110" />
-                  </svg>
-                </div>
+                <Image
+                  className={styles.creamCenterImage}
+                  src="/assets/png/ticoCabeza.png"
+                  alt="Tico, acompañante de las experiencias de juego y aprendizaje"
+                  width={512}
+                  height={512}
+                />
                 <svg
                   ref={creamArcTextRef}
                   className={styles.creamArcText}
@@ -501,12 +599,7 @@ export default function Home() {
                   </text>
                 </svg>
                 <div className={styles.creamCopy}>
-                  <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lacus
-                    parturient ridiculus himenaeos, tellus taciti laoreet ultricies.
-                    Porttitor vehicula dapibus torquent posuere vivamus malesuada.
-                  </p>
-                  <a className={styles.introButton} href="#proyecto">
+                  <a className={styles.introButton} href="#mission-vision-title">
                     Conoce el proyecto
                   </a>
                 </div>
@@ -658,7 +751,7 @@ export default function Home() {
             </section>
 
             <section
-              id="proyecto"
+              id="alianzas"
               className={styles.upper}
               data-scroll-effect="project"
               aria-labelledby="page-title"

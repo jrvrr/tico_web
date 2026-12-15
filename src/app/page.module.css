@@ -3,15 +3,16 @@
   --flower-blue: #5c93c9;
   --paper-line: #73c7d6;
   --hero-pink: #f88cac;
+  --hero-ink: #12374a;
+  --hero-cream: #fdfaf2;
+  --hero-yellow: #ffbf2f;
   --green: #cbdc9d;
   --outline-blue: #3971b8;
   --outline-pink: #df5d8a;
   --outline-yellow: #c49000;
   --outline-green: #53895c;
   --fond: #f9f1da;
-  --shape-size: clamp(38px, 13vw, 72px);
   --value-shape-size: clamp(52px, 16vw, 88px);
-  --shape-gap: clamp(14px, 4vw, 30px);
   display: flex;
   min-height: 100vh;
   flex-direction: column;
@@ -34,72 +35,179 @@
 
 .hero {
   position: relative;
-  height: 441px;
+  z-index: 1;
+  min-height: 0;
   flex: none;
-  margin-bottom: 55px;
-  padding-top: 29px;
+  margin-bottom: 52px;
+  padding: 14px 0 56px;
   background: var(--hero-pink);
-  color: white;
+  color: var(--hero-ink);
+  isolation: isolate;
 }
 
-.hero::after {
+.heroWave {
   position: absolute;
-  top: calc(100% - 1px);
-  right: 0;
+  bottom: -54px;
   left: 0;
-  height: 55px;
-  background: radial-gradient(circle at 50% 0, var(--hero-pink) 0 54px, transparent 55px) 0 0 / 109px 55px repeat-x;
-  content: "";
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 88px;
   pointer-events: none;
+}
+
+.heroWave path {
+  fill: var(--hero-pink);
 }
 
 .navigation {
   display: flex;
-  width: min(534px, calc(100% - 40px));
-  height: 31px;
+  width: min(1240px, calc(100% - 72px));
+  min-height: 56px;
   align-items: center;
-  justify-content: space-around;
+  justify-content: space-between;
   margin: 0 auto;
+  padding: 5px 8px 5px 20px;
+  border: 1px solid rgb(253 250 242 / 0.5);
   border-radius: 999px;
-  background: #f99bb7;
+  background: rgb(253 250 242 / 0.42);
+  backdrop-filter: blur(8px);
 }
 
-.navigation a {
-  padding: 3px 9px;
-  color: white;
-  font-size: 17px;
+.navBrand {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 10px;
+  color: var(--hero-ink);
+  font-size: 20px;
   font-weight: 700;
-  letter-spacing: 0.025em;
+  letter-spacing: 0.07em;
   line-height: 1;
   text-decoration: none;
 }
 
-.navigation a:hover {
-  text-decoration: underline;
+.navigationLinks {
+  display: flex;
+  align-items: center;
+  gap: clamp(2px, 0.8vw, 12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navigationLinks a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(9px, 1.2vw, 16px);
+  border-radius: 999px;
+  color: var(--hero-ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.navigationLinks a:hover,
+.navigationLinks a[aria-current="page"] {
+  background: var(--hero-cream);
 }
 
 .navigation a:focus-visible,
 .heroButton:focus-visible {
-  outline: 3px solid #12374a;
+  outline: 3px solid var(--hero-ink);
   outline-offset: 3px;
 }
 
 .heroBody {
   position: relative;
-  max-width: 762px;
-  margin: 54px auto 0;
-  padding: 0 20px 0 76px;
+  display: grid;
+  width: min(1240px, calc(100% - 72px));
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+  margin: 34px auto 0;
+  padding: 0;
 }
 
-.heroBody > div {
+.heroCopy {
+  max-width: 660px;
   animation: heroCopyEntrance 650ms ease-out both;
 }
 
+.robotScene {
+  position: relative;
+  display: grid;
+  width: min(100%, 480px);
+  min-height: 250px;
+  justify-self: center;
+  place-items: center;
+}
+
+.robotHalo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(90%, 410px);
+  aspect-ratio: 1.06;
+  border-radius: 48% 52% 42% 58% / 46% 43% 57% 54%;
+  background: var(--hero-cream);
+  transform: translate(-50%, -50%) rotate(-7deg);
+}
+
+.heroAccent {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.heroAccentFlower {
+  top: 14%;
+  right: 11%;
+  width: 44px;
+  height: 40px;
+  transform: rotate(12deg);
+}
+
+.heroAccentFlower img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.heroAccentSpark {
+  top: 23%;
+  left: 8%;
+  width: 34px;
+  height: 34px;
+  fill: var(--hero-yellow);
+}
+
+.heroAccentDot {
+  right: 12%;
+  bottom: 15%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--deep-blue);
+}
+
 .robot {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: clamp(210px, 56vw, 280px);
+  height: auto;
+  object-fit: contain;
   animation: heroRobotEntrance 750ms ease-out both;
 }
 
 .tdo {
+  position: relative;
+  z-index: 0;
   min-height: 450px;
   padding: 63px 20px 64px;
   background: #fdfaf2;
@@ -131,23 +239,53 @@
 
 .shapeGrid {
   display: flex;
-  width: min(100%, 1060px);
+  width: min(100%, 1120px);
   flex-direction: column;
-  gap: clamp(28px, 7vw, 44px);
-  margin: 28px auto 0;
+  gap: 40px;
+  margin: 32px auto 0;
 }
 
 .shapeRow {
   display: flex;
   justify-content: center;
-  gap: var(--shape-gap);
+  gap: 40px;
 }
 
 .shape {
-  display: block;
-  width: var(--shape-size);
-  height: var(--shape-size);
-  flex: none;
+  position: relative;
+  display: grid;
+  width: 100%;
+  max-width: 200px;
+  min-width: 0;
+  flex: 0 1 200px;
+  aspect-ratio: 1;
+  justify-self: center;
+  place-items: center;
+}
+
+.shapeInfo {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 76%;
+  gap: 8px;
+  color: #292929;
+  text-align: center;
+}
+
+.shapeInfo h3 {
+  margin: 0;
+  color: var(--deep-blue);
+  font-size: clamp(13px, 1.25vw, 18px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.tdo .shapeInfo p {
+  margin: 0;
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .greenShapeRow {
@@ -365,6 +503,8 @@
 }
 
 .shape svg {
+  position: absolute;
+  inset: 0;
   display: block;
   overflow: visible;
   width: 100%;
@@ -658,28 +798,15 @@
   background: radial-gradient(circle at 50% 0, var(--fond) 24px, transparent 25px) 0 0 / 50px 25px repeat-x;
 }
 
-.creamTwinPiece {
+.creamCenterImage {
   position: absolute;
   top: -17cqw;
   left: 50%;
   z-index: 1;
-  width: clamp(64px, 16%, 225px);
-  aspect-ratio: 220 / 350;
-  transform: translate(-50%, -50%);
-}
-
-.creamTwinPiece svg {
   display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.creamTwinBottom {
-  fill: #93bd37;
-}
-
-.creamTwinTop {
-  fill: #9fc43e;
+  width: clamp(80px, 13cqw, 170px);
+  height: auto;
+  transform: translate(-50%, -50%);
 }
 
 .creamArcText {
@@ -1327,43 +1454,71 @@
 }
 
 .heroTitle {
-  max-width: 850px;
+  max-width: 660px;
   margin: 0;
-  font: 800 clamp(42px, 5vw, 62px)/1.08 var(--font-family);
-  letter-spacing: -0.035em;
+  color: var(--hero-ink);
+  font: 800 clamp(2.5rem, 8vw, 3rem)/1.04 var(--font-family);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
 .heroSubtitle {
-  max-width: 760px;
-  margin: 20px 0 0;
-  font: 700 clamp(19px, 2vw, 24px)/1.4 var(--font-family);
+  max-width: 580px;
+  margin: 16px 0 0;
+  color: var(--hero-ink);
+  font: 600 1rem/1.55 var(--font-family);
+  text-wrap: pretty;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
 }
 
 .heroButton {
   display: inline-flex;
-  width: 184px;
-  height: 30px;
+  min-width: 160px;
+  min-height: 48px;
   align-items: center;
   justify-content: center;
-  margin-top: 49px;
+  padding: 0 22px;
+  border: 1px solid transparent;
   border-radius: 999px;
-  background: #f0e6be;
-  color: #2c2c2c;
-  font: 700 12px/1 var(--font-family);
+  font: 700 15px/1.1 var(--font-family);
   text-decoration: none;
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.heroButtonPrimary {
+  background: var(--hero-ink);
+  color: var(--hero-cream);
+  box-shadow: 0 7px 16px rgb(18 55 74 / 0.18);
+}
+
+.heroButtonSecondary {
+  border-color: rgb(18 55 74 / 0.65);
+  background: rgb(253 250 242 / 0.72);
+  color: var(--hero-ink);
 }
 
 .heroButton:hover {
-  background: #fff1c7;
+  transform: translateY(-2px);
 }
 
-.robot {
-  position: absolute;
-  top: 52px;
-  right: 53px;
-  width: 180px;
-  height: 224px;
-  object-fit: contain;
+.heroButton:active {
+  transform: translateY(0);
+}
+
+.heroButtonPrimary:hover {
+  background: var(--deep-blue);
+  box-shadow: 0 9px 20px rgb(18 55 74 / 0.24);
+}
+
+.heroButtonSecondary:hover {
+  background: var(--hero-cream);
 }
 
 .upper {
@@ -1694,14 +1849,6 @@
   animation: tdoShapeEntrance 650ms ease-out both;
 }
 
-[data-scroll-effect="tdo"].scrollEffectVisible .shapeRow:nth-child(2) .shape {
-  animation-delay: 110ms;
-}
-
-[data-scroll-effect="tdo"].scrollEffectVisible .shapeRow:nth-child(3) .shape {
-  animation-delay: 220ms;
-}
-
 [data-scroll-effect="impact"].scrollEffectVisible .impactTitle {
   animation: scrollFromTop 550ms ease-out both;
 }
@@ -1830,7 +1977,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .heroBody > div,
+  .heroCopy,
   .robot,
   .footerBubbleDriftA,
   .footerBubbleDriftB,
@@ -1838,6 +1985,16 @@
   [data-scroll-effect].scrollEffectVisible,
   [data-scroll-effect].scrollEffectVisible * {
     animation: none !important;
+  }
+
+  .navigationLinks a,
+  .heroButton {
+    transition: none;
+  }
+
+  .heroButton:hover,
+  .heroButton:active {
+    transform: none;
   }
 
   .creamArcText {
@@ -1867,9 +2024,56 @@
 
 @media (min-width: 701px) {
   .page {
-    --shape-size: clamp(88px, 12.5vw, 180px);
     --value-shape-size: clamp(112px, 14vw, 220px);
-    --shape-gap: clamp(26px, 3.8vw, 52px);
+  }
+
+  .hero {
+    min-height: clamp(590px, 76vw, 700px);
+    margin-bottom: 70px;
+    padding: 26px 0 74px;
+  }
+
+  .heroWave {
+    bottom: -67px;
+    height: 106px;
+  }
+
+  .navigation,
+  .heroBody {
+    width: min(1240px, calc(100% - 56px));
+  }
+
+  .heroBody {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(18px, 2.8vw, 40px);
+    margin-top: clamp(54px, 7vw, 76px);
+  }
+
+  .heroTitle {
+    font-size: clamp(2.7rem, 6.2vw, 4rem);
+  }
+
+  .heroSubtitle {
+    margin-top: 20px;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+  }
+
+  .heroActions {
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .robotScene {
+    width: 100%;
+    min-height: clamp(300px, 42vw, 400px);
+  }
+
+  .robotHalo {
+    width: min(92%, 410px);
+  }
+
+  .robot {
+    width: clamp(230px, 32vw, 300px);
   }
 
   .tdo {
@@ -1886,65 +2090,56 @@
 
   .shapeGrid {
     max-width: 1120px;
-    gap: clamp(42px, 5.4vw, 76px);
+    gap: 40px;
     margin-top: clamp(40px, 4.8vw, 72px);
-  }
-
-  .shapeRow {
-    gap: var(--shape-gap);
   }
 
 }
 
 @media (min-width: 1100px) {
   .hero {
-    height: clamp(460px, 29vw, 550px);
+    min-height: clamp(620px, 47vw, 700px);
     margin-bottom: 75px;
-    padding-top: clamp(29px, 2vw, 38px);
+    padding-top: clamp(28px, 2vw, 36px);
   }
 
-  .hero::after {
-    height: 75px;
-    background: radial-gradient(circle at 50% 0, var(--hero-pink) 0 74px, transparent 75px) 0 0 / 150px 75px repeat-x;
+  .heroWave {
+    bottom: -74px;
+    height: 116px;
   }
 
   .navigation {
-    width: min(900px, calc(100% - 80px));
-    height: clamp(35px, 2.5vw, 46px);
-  }
-
-  .navigation a {
-    font-size: clamp(18px, 1.2vw, 23px);
+    min-height: 60px;
   }
 
   .heroBody {
-    max-width: 1400px;
-    margin-top: clamp(64px, 4.5vw, 82px);
-    padding: 0 clamp(40px, 3vw, 58px);
+    margin-top: clamp(62px, 5vw, 82px);
+    gap: clamp(28px, 4vw, 60px);
   }
 
   .heroTitle {
-    max-width: 900px;
-    font-size: clamp(54px, 5vw, 80px);
+    max-width: 660px;
+    font-size: clamp(3.5rem, 5.6vw, 5rem);
   }
 
   .heroSubtitle {
-    margin-top: 24px;
-    font-size: clamp(21px, 1.6vw, 28px);
+    max-width: 570px;
+    margin-top: 22px;
+    font-size: clamp(1.125rem, 1.45vw, 1.3rem);
   }
 
   .heroButton {
-    width: clamp(200px, 13.2vw, 254px);
-    height: clamp(34px, 2.25vw, 43px);
-    margin-top: clamp(35px, 3vw, 55px);
-    font-size: clamp(13px, 0.85vw, 16px);
+    min-width: 174px;
+    min-height: 52px;
+    font-size: 16px;
+  }
+
+  .robotScene {
+    min-height: clamp(360px, 31vw, 440px);
   }
 
   .robot {
-    top: 40px;
-    right: clamp(40px, 3vw, 58px);
-    width: clamp(190px, 14vw, 270px);
-    height: auto;
+    width: clamp(280px, 23vw, 350px);
   }
 
   .upper {
@@ -2070,62 +2265,92 @@
   }
 
   .hero {
-    height: auto;
-    margin-bottom: 20px;
-    padding: 12px 0 28px;
+    min-height: 0;
+    margin-bottom: 38px;
+    padding: 12px 0 48px;
   }
 
-  .hero::after {
-    height: 26px;
-    background: radial-gradient(circle at 50% 0, var(--hero-pink) 0 25px, transparent 26px) 0 0 / 52px 26px repeat-x;
+  .heroWave {
+    bottom: -38px;
+    height: 64px;
   }
 
   .navigation {
-    width: min(100% - 20px, 420px);
-    height: 28px;
+    width: calc(100% - 28px);
+    min-height: 44px;
+    padding: 0 5px 0 8px;
   }
 
-  .navigation a {
-    padding-inline: 5px;
-    font-size: 12px;
+  .navBrand {
+    padding-inline: 6px;
+    font-size: 15px;
+  }
+
+  .navigationLinks {
+    gap: 0;
+  }
+
+  .navigationLinks a {
+    padding-inline: clamp(5px, 1.5vw, 9px);
+    font-size: clamp(11px, 3.2vw, 13px);
   }
 
   .heroBody {
-    margin-top: 22px;
-    padding: 0 18px;
-    text-align: center;
+    width: calc(100% - 36px);
+    gap: 12px;
+    margin-top: 27px;
   }
 
   .heroTitle {
-    max-width: 620px;
-    margin: 0 auto;
-    font-size: clamp(31px, 8.7vw, 44px);
-    line-height: 1.08;
-  }
-
-  .desktopBreak {
-    display: none;
+    max-width: 520px;
+    font-size: clamp(2.25rem, 10vw, 2.75rem);
+    line-height: 1.04;
   }
 
   .heroSubtitle {
-    margin: 12px auto 0;
+    max-width: 540px;
+    margin-top: 14px;
     font-size: 15px;
-    line-height: 1.35;
+    line-height: 1.5;
+  }
+
+  .heroActions {
+    gap: 10px;
+    margin-top: 20px;
   }
 
   .heroButton {
-    width: 142px;
-    height: 30px;
-    margin-top: 22px;
-    font-size: 11px;
+    min-width: min(150px, 100%);
+    min-height: 48px;
+    flex: 1 1 145px;
+    padding-inline: 14px;
+    font-size: 14px;
+  }
+
+  .robotScene {
+    width: min(100%, 400px);
+    min-height: clamp(250px, 72vw, 310px);
+    margin: 0 auto;
+  }
+
+  .robotHalo {
+    width: min(88%, 320px);
   }
 
   .robot {
-    position: static;
-    display: block;
-    width: 118px;
-    height: auto;
-    margin: 18px auto 0;
+    width: clamp(205px, 56vw, 250px);
+  }
+
+  .heroAccentFlower,
+  .heroAccentDot {
+    display: none;
+  }
+
+  .heroAccentSpark {
+    top: 15%;
+    left: 10%;
+    width: 27px;
+    height: 27px;
   }
 
   .upper {
@@ -2147,18 +2372,47 @@
     max-width: 100%;
   }
 
-  .heroBody {
-    text-align: center;
-  }
-
-  .heroSubtitle {
-    margin-right: auto;
-    margin-left: auto;
-  }
-
   .tdo {
     min-height: 0;
     padding: 36px 12px 40px;
+  }
+
+  .shapeGrid {
+    gap: 40px;
+    margin-top: 20px;
+  }
+
+  .shapeRow {
+    width: min(100%, 420px);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 40px;
+    margin: 0 auto;
+  }
+
+  .shape {
+    width: min(100%, 200px);
+    max-width: 200px;
+    flex: none;
+  }
+
+  .shape[aria-hidden="true"] {
+    display: none;
+  }
+
+  .shapeInfo {
+    width: 80%;
+    gap: 6px;
+  }
+
+  .shapeInfo h3 {
+    font-size: 13px;
+  }
+
+  .shapeInfo p {
+    font-size: 12px;
+    line-height: 1.25;
   }
 
   .tdo p {
@@ -2259,8 +2513,9 @@
     width: calc(100% - 28px);
   }
 
-  .creamTwinPiece {
+  .creamCenterImage {
     top: 0;
+    width: clamp(76px, 24cqw, 120px);
   }
 
   .creamArcLabel {
@@ -2387,11 +2642,6 @@
     width: calc(100cqw - 96px);
   }
 
-  .navigation a {
-    font-size: 14px;
-  }
-
-  .heroTitle,
   .tdo h2,
   .impactTitle,
   .introTitle,
@@ -2403,7 +2653,6 @@
     line-height: 1.15;
   }
 
-  .heroSubtitle,
   .tdo p,
   .impactCopy p,
   .impactNote,
