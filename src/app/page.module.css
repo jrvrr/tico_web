@@ -2229,6 +2229,70 @@
   }
 }
 
+@media (min-width: 701px) and (max-width: 1599px) {
+  .introPanel {
+    height: calc(
+      50vw + 430px +
+      clamp(345px, calc(36vw + 65px), 665px) +
+      clamp(420px, 48vw, 740px) +
+      140px
+    );
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1399px) {
+  .shapeGrid {
+    display: flex;
+    width: min(100%, 1120px);
+    flex-direction: column;
+    gap: clamp(20px, 3vw, 32px);
+  }
+
+  .shapeRow {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    gap: clamp(16px, 2.2vw, 32px);
+  }
+
+  .shape[aria-hidden="true"]:not([data-keep-small="true"]) {
+    display: none;
+  }
+
+  .shapeRow:last-child {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .shapeRow:last-child .shape[data-shape="circle"] {
+    grid-column: 2;
+  }
+
+  .shapeRow:last-child .shape[data-keep-small="true"] {
+    grid-column: 3;
+  }
+
+  .shape {
+    width: min(100%, clamp(220px, 21vw, 280px));
+    max-width: clamp(220px, 21vw, 280px);
+    flex: 0 1 clamp(220px, 21vw, 280px);
+  }
+
+  .shapeInfo {
+    width: 82%;
+    gap: 8px;
+  }
+
+  .shapeInfo h3 {
+    font-size: clamp(14px, 1.4vw, 17px);
+  }
+
+  .tdo .shapeInfo p {
+    font-size: clamp(13px, 1.25vw, 16px);
+    line-height: 1.35;
+  }
+}
+
 @media (max-width: 700px) {
   .footer {
     padding: 40px 22px 24px;
@@ -2378,41 +2442,54 @@
   }
 
   .shapeGrid {
-    gap: 40px;
+    gap: clamp(24px, 6vw, 40px);
     margin-top: 20px;
   }
 
   .shapeRow {
-    width: min(100%, 420px);
+    width: min(100%, 760px);
     display: flex;
     align-items: center;
-    flex-direction: column;
-    gap: 40px;
+    flex-direction: row;
+    gap: clamp(4px, 1.5vw, 10px);
     margin: 0 auto;
   }
 
   .shape {
-    width: min(100%, 200px);
-    max-width: 200px;
-    flex: none;
+    width: min(100%, clamp(96px, 28.2vw, 200px));
+    max-width: clamp(96px, 28.2vw, 200px);
+    flex: 0 1 clamp(96px, 28.2vw, 200px);
   }
 
-  .shape[aria-hidden="true"] {
+  .shape[aria-hidden="true"]:not([data-keep-small="true"]) {
     display: none;
   }
 
+  .shapeRow:last-child {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .shapeRow:last-child .shape[data-shape="circle"] {
+    grid-column: 2;
+  }
+
+  .shapeRow:last-child .shape[data-keep-small="true"] {
+    grid-column: 3;
+  }
+
   .shapeInfo {
-    width: 80%;
-    gap: 6px;
+    width: 88%;
+    gap: 4px;
   }
 
   .shapeInfo h3 {
-    font-size: 13px;
+    font-size: clamp(10px, 3vw, 12.5px);
   }
 
-  .shapeInfo p {
-    font-size: 12px;
-    line-height: 1.25;
+  .tdo .shapeInfo p {
+    font-size: clamp(10px, 2.8vw, 12px);
+    line-height: 1.12;
   }
 
   .tdo p {

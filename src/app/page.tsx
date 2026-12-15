@@ -95,13 +95,13 @@ const tdoFigureRows = [
   [
     { shape: "flower", info: null },
     {
-      shape: "square",
+      shape: "circle",
       info: {
         title: "Apoyo",
         text: "Puede incluir orientación familiar y estrategias conductuales.",
       },
     },
-    { shape: "circle", info: null },
+    { shape: "square", info: null },
   ],
 ] as const;
 
@@ -380,6 +380,7 @@ export default function Home() {
                         className={styles.shape}
                         key={`${figure.shape}-${figureIndex}`}
                         data-shape={figure.shape}
+                        data-keep-small={rowIndex === 2 && figure.shape === "square" ? "true" : undefined}
                         aria-hidden={!figure.info}
                       >
                         <ShapeIcon shape={figure.shape} />
