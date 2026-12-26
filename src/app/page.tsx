@@ -54,7 +54,7 @@ const tdoFigureRows = [
       shape: "flower",
       info: {
         title: "No es un episodio",
-        text: "Se evalúa un patrón persistente, no un desacuerdo aislado.",
+        text: "Se considera un patrón persistente, no un desacuerdo aislado.",
       },
     },
     { shape: "circle", info: null },
@@ -183,17 +183,6 @@ export default function Home() {
   const scrollEffectsRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (document.visibilityState === "visible" && !reducedMotion) {
-        setActiveSlide((current) => (current + 1) % carouselSlides.length);
-      }
-    }, 3000);
-
-    return () => window.clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
     const arcText = creamArcTextRef.current;
     if (!arcText) return;
 
@@ -313,11 +302,12 @@ export default function Home() {
 
             <div className={styles.heroBody}>
               <div className={styles.heroCopy}>
+                <p className={styles.heroEyebrow}>Un proyecto de juego y tecnología</p>
                 <h1 className={styles.heroTitle}>
                   Jugar, conectar y acompañar.
                 </h1>
                 <p className={styles.heroSubtitle}>
-                  TICO propone un videojuego con IA para acompañar a niñas y niños con Trastorno Desafiante Oposicionista.
+                  TICO propone un videojuego con asistencia de inteligencia artificial para acompañar a niñas y niños con TDO, junto con sus familias y especialistas.
                 </p>
                 <div className={styles.heroActions}>
                   <a className={`${styles.heroButton} ${styles.heroButtonPrimary}`} href="#proyecto">
@@ -395,6 +385,12 @@ export default function Home() {
                   </div>
                 ))}
               </div>
+              <p className={styles.tdoSources}>
+                Información general, no diagnóstica. Fuentes: {" "}
+                <a href="https://www.cdc.gov/children-mental-health/es/about/problemas-del-comportamiento-o-la-conducta-en-los-ninos.html" target="_blank" rel="noreferrer">CDC</a>
+                {" · "}
+                <a href="https://www.mayoclinic.org/es/diseases-conditions/oppositional-defiant-disorder/symptoms-causes/syc-20375831" target="_blank" rel="noreferrer">Mayo Clinic</a>.
+              </p>
             </section>
 
             <section
@@ -615,7 +611,7 @@ export default function Home() {
                     aria-roledescription="carrusel"
                     aria-label="Diseños de Tico"
                   >
-                    <div className={styles.carouselViewport}>
+                    <div className={styles.carouselViewport} aria-live="polite" aria-atomic="true">
                       {carouselSlides.map((slide, index) => {
                       const position =
                         (index - activeSlide + carouselSlides.length) %
@@ -666,15 +662,37 @@ export default function Home() {
                       );
                       })}
                     </div>
-                    <div className={styles.carouselIndicators} aria-hidden="true">
-                      {carouselSlides.map((slide, index) => (
-                        <span
-                          key={slide.title}
-                          className={`${styles.carouselIndicator} ${
-                            activeSlide === index ? styles.carouselIndicatorActive : ""
-                          }`}
-                        />
-                      ))}
+                    <div className={styles.carouselControls}>
+                      <button
+                        className={styles.carouselArrow}
+                        type="button"
+                        onClick={() => setActiveSlide((current) => (current - 1 + carouselSlides.length) % carouselSlides.length)}
+                        aria-label="Ver diseño anterior"
+                      >
+                        <span aria-hidden="true">←</span>
+                      </button>
+                      <div className={styles.carouselIndicators} role="group" aria-label="Elegir diseño">
+                        {carouselSlides.map((slide, index) => (
+                          <button
+                            key={slide.title}
+                            type="button"
+                            className={`${styles.carouselIndicator} ${
+                              activeSlide === index ? styles.carouselIndicatorActive : ""
+                            }`}
+                            onClick={() => setActiveSlide(index)}
+                            aria-label={`Mostrar diseño ${index + 1}: ${slide.title}`}
+                            aria-pressed={activeSlide === index}
+                          />
+                        ))}
+                      </div>
+                      <button
+                        className={styles.carouselArrow}
+                        type="button"
+                        onClick={() => setActiveSlide((current) => (current + 1) % carouselSlides.length)}
+                        aria-label="Ver diseño siguiente"
+                      >
+                        <span aria-hidden="true">→</span>
+                      </button>
                     </div>
                   </div>
                 </div>
