@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -7,6 +7,10 @@ export const metadata: Metadata = {
   icons: {
     icon: "/assets/png/ticoCabeza.png",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#3971b8",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
