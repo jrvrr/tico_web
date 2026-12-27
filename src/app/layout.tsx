@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import LoadingScreen from "./LoadingScreen";
 
 export const metadata: Metadata = {
   title: "Tico Web",
@@ -16,7 +17,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es">
-      <body>{children}</body>
+      <body>
+        <noscript><style>{".ls-overlay { display: none !important; }"}</style></noscript>
+        <LoadingScreen />
+        {children}
+      </body>
     </html>
   );
 }
