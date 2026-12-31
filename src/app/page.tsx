@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { sileo, Toaster } from "sileo";
 import "sileo/styles.css";
+import Hero from "./Hero";
 import styles from "./page.module.css";
 
 type Field = "name" | "email" | "interest" | "message";
@@ -287,71 +288,7 @@ export default function Home() {
             options={{ duration: 4000, fill: "#fff7e6", roundness: 16 }}
           />
 
-          <header id="inicio" className={styles.hero}>
-            <nav className={styles.navigation} aria-label="Navegación principal">
-              <a className={styles.navBrand} href="#inicio" aria-label="TICO, ir al inicio">
-                TICO
-              </a>
-              <ul className={styles.navigationLinks}>
-                <li><a href="#inicio" aria-current="page">Inicio</a></li>
-                <li><a href="#tdo">TDO</a></li>
-                <li><a href="#proyecto">Proyecto</a></li>
-                <li><a href="#equipo">Equipo</a></li>
-              </ul>
-            </nav>
-
-            <div className={styles.heroBody}>
-              <div className={styles.heroCopy}>
-                <p className={styles.heroEyebrow}>Un proyecto de juego y tecnología</p>
-                <h1 className={styles.heroTitle}>
-                  Jugar, conectar y acompañar.
-                </h1>
-                <p className={styles.heroSubtitle}>
-                  TICO propone un videojuego con asistencia de inteligencia artificial para acompañar a niñas y niños con TDO, junto con sus familias y especialistas.
-                </p>
-                <div className={styles.heroActions}>
-                  <a className={`${styles.heroButton} ${styles.heroButtonPrimary}`} href="#proyecto">
-                    Conoce TICO
-                  </a>
-                  <a className={`${styles.heroButton} ${styles.heroButtonSecondary}`} href="#tdo">
-                    ¿Qué es el TDO?
-                  </a>
-                </div>
-              </div>
-              <div className={styles.robotScene}>
-                <span className={styles.robotHalo} aria-hidden="true" />
-                <span className={`${styles.heroAccent} ${styles.heroAccentFlower}`} aria-hidden="true">
-                  <Image src="/assets/svg/pieza_rosa.svg" alt="" width={192} height={174} />
-                </span>
-                <svg
-                  className={`${styles.heroAccent} ${styles.heroAccentSpark}`}
-                  viewBox="0 0 48 48"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="M24 2c2.7 12.2 7.8 17.3 22 22-14.2 4.7-19.3 9.8-22 22C21.3 33.8 16.2 28.7 2 24 16.2 19.3 21.3 14.2 24 2Z" />
-                </svg>
-                <span className={`${styles.heroAccent} ${styles.heroAccentDot}`} aria-hidden="true" />
-                <Image
-                  className={styles.robot}
-                  src="/assets/png/tico.png"
-                  alt="TICO, robot azul con una mano levantada"
-                  width={555}
-                  height={715}
-                  priority
-                />
-              </div>
-            </div>
-            <svg
-              className={styles.heroWave}
-              viewBox="0 0 1440 100"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path d="M0 0H1440V46C1355 42 1318 32 1240 41 1155 51 1124 72 1014 68 910 64 891 43 789 45 674 48 634 73 520 70 408 67 361 49 268 48 158 47 98 64 0 61Z" />
-            </svg>
-          </header>
+          <Hero />
 
           <main ref={scrollEffectsRef}>
             <section
