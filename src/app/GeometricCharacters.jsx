@@ -1,3 +1,23 @@
+export function RedBody() {
+  return (
+    <g fill="#fd312d">
+      <path d="M-150 0A150 150 0 0 1 150 0" fill="none" stroke="#fd312d" strokeWidth="200" />
+      <rect x="50" y="-25" width="200" height="50" rx="20" />
+      <rect x="-250" y="-25" width="200" height="50" rx="20" />
+    </g>
+  );
+}
+
+export function RedFace() {
+  return (
+    <g fill="#222">
+      <circle cx="23" cy="-220" r="5" />
+      <circle cx="90" cy="-220" r="5" />
+      <path d="M41 -215Q56 -195 71 -215" fill="none" stroke="#222" strokeWidth="4.5" strokeLinecap="round" />
+    </g>
+  );
+}
+
 export function PinkCharacter({ animated = false }) {
   return (
     <>

@@ -113,21 +113,11 @@
   pointer-events: none;
 }
 
-.coral {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 170%;
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: #ff5e55;
-}
-
 .scene svg { position: absolute; height: auto; }
+.red { width: 49%; left: 34%; bottom: 2%; overflow: visible; }
 .pink { width: 24.65%; left: 4.1%; bottom: 1%; }
 .yellow { width: 23.61%; left: 24.7%; bottom: -1%; }
-.blue { width: 16.39%; left: 44.1%; bottom: 35%; }
+.blue { width: 16.39%; left: 26%; bottom: 38%; }
 .green { width: 38.89%; left: 56.5%; bottom: 0; }
 
 .linework {
@@ -155,10 +145,10 @@
   .copy p { max-width: 28em; }
   .actions { gap: 6px 18px; }
   .scene { aspect-ratio: 2.25; margin-top: 18px; }
-  .coral { width: 155%; top: 9%; }
+  .red { width: 64%; left: 31%; bottom: 25%; }
   .pink { width: 35%; left: -1%; bottom: 1%; }
   .yellow { width: 31%; left: 24%; bottom: -1%; }
-  .blue { width: 24%; left: 44%; bottom: 42%; }
+  .blue { width: 24%; left: 16%; bottom: 44%; }
   .green { width: 48%; left: 51.8%; bottom: -1%; }
   .scene .wave { height: 27%; }
 }
@@ -172,9 +162,15 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes arcIn {
-  from { translate: 0 2.5%; }
-  to { translate: 0 0; }
+@keyframes redRise {
+  from { transform: translateY(155%); }
+  78% { transform: translateY(-3%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes waveHand {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(9deg); }
 }
 
 @keyframes characterHop {
@@ -198,7 +194,12 @@
   .copy h1 span + span { animation-delay: 70ms; }
   .copy p { animation-delay: 140ms; }
   .actions { animation-delay: 190ms; }
-  .coral { animation: arcIn 600ms ease-out both var(--intro-state, running); }
+  .red { animation: redRise 950ms cubic-bezier(.22,.75,.28,1) 120ms backwards var(--intro-state, running); }
+  .leftHand, .rightHand {
+    transform-origin: 0 0;
+    animation: waveHand 850ms ease-in-out 650ms infinite alternate var(--intro-state, running);
+  }
+  .rightHand { animation-direction: alternate-reverse; animation-duration: 980ms; }
 
   .pink, .yellow, .blue, .green {
     transform-origin: center 80%;
