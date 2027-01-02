@@ -1,10 +1,25 @@
-import { BlueCharacter, GreenCharacter, PinkCharacter, YellowCharacter } from "./GeometricCharacters";
+import { BlueCharacter, GreenCharacter, PinkCharacter, RedBody, RedFace, YellowCharacter } from "./GeometricCharacters";
 import styles from "./Hero.module.css";
 
 function HeroIllustration() {
   return (
     <div className={styles.scene} aria-hidden="true">
-      <div className={styles.coral} />
+      <svg className={styles.red} viewBox="-355 -270 710 310" focusable="false">
+        <g transform="translate(-196 -147)" className={styles.linework}>
+          <g className={styles.leftHand}>
+            <path d="M0 0Q-49 -18 -57 -78M-57 -78C-71 -80 -82 -96 -74 -103Q-67 -109 -60 -97C-61 -118 -45 -117 -45 -103Q-45 -90 -57 -78Z" />
+          </g>
+        </g>
+        <g transform="translate(164 -174)" className={styles.linework}>
+          <g className={styles.rightHand}>
+            <path d="M0 0Q56 -8 72 -68M72 -68C60 -80 59 -99 69 -100Q77 -101 79 -87C94 -104 106 -89 95 -79Q87 -71 72 -68Z" />
+          </g>
+        </g>
+        <RedBody />
+        <g transform="translate(-56 59)">
+          <RedFace />
+        </g>
+      </svg>
       <svg className={styles.pink} viewBox="0 0 355 360" focusable="false">
         <g className={styles.linework}>
           <path d="M156 261Q150 289 128 291L119 278 M213 250Q219 272 236 280L248 268" />

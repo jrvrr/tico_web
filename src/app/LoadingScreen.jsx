@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { PinkCharacter, YellowCharacter, BlueCharacter, GreenCharacter } from './GeometricCharacters';
+import { RedBody, RedFace, PinkCharacter, YellowCharacter, BlueCharacter, GreenCharacter } from './GeometricCharacters';
 import './LoadingScreen.css';
 
 const ZEN_COLORS = {
@@ -261,61 +261,11 @@ function Phase2SVG() {
                 {/* Distancia desde el centro → radio de la órbita */}
                 <g transform="translate(0 0)" className='red-spin'>
 
-                    {/* <g fill="#fd312d">
-                        <g transform="translate(-50, -175) scale(11.5)">
-                            <path transform="translate(-568.24, -179.44)" d="M592.24,209.45c-7.81-.35-7.79-11.65,0-12,11.54-.52,11.61-18.52,0-18-13.09.58-23.87,10.52-24,24s11.09,23.42,24,24c11.59.52,11.56-17.48,0-18Z" />
-                            <rect x="21" y="0.25" width="11.55" height="17.50" rx="3.57" stroke="#fd312d" strokeWidth="0.5" />
-                            <rect x="21" y="30.29" width="11.55" height="17.50" rx="3.57" stroke="#fd312d" strokeWidth="0.5" />
-                        </g>
-                    </g> */}
-
-                    <g transform="translate(0,0)" className=''>
-                        <path className=''
-                            d="M -150 0 A 150 150 0 0 1 150 0"
-                            fill="none"
-                            stroke="#fd312d"
-                            strokeWidth="200"
-                        />
-
-                        {/* <circle cx="75" cy="0" r="25" fill="#fd312d" />
-                        <circle cx="225" cy="0" r="25" fill="#fd312d" /> */}
-                        <rect
-                            x="50"
-                            y="-25"
-                            width="200"
-                            height="50"
-                            rx="20"
-                            ry="20"
-                            fill="#fd312d"
-                        />
-
-                        <rect
-                            x="-250"
-                            y="-25"
-                            width="200"
-                            height="50"
-                            rx="20"
-                            ry="20"
-                            fill="#fd312d"
-                        />
-
-
-                    </g>
+                    <RedBody />
 
                     {/* Cara kawaii */}
                     <g transform="translate(-100, 100)" className='face-rotating rotate-90'>
-                        <circle cx="23" cy="-220" r="5" fill="#222" />
-                        <circle cx="90" cy="-220" r="5" fill="#222" />
-
-                        <g transform="translate(56, -205) ">
-                            <path
-                                d="M -15 -10 Q 0 10 15 -10"
-                                stroke="#222"
-                                strokeWidth="4.5"
-                                fill="none"
-                                strokeLinecap="round"
-                            />
-                        </g>
+                        <RedFace />
 
                         <g transform="translate(-32, -85) scale(1.20) ">
                             <path
